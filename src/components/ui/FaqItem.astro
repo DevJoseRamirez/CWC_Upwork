@@ -1,0 +1,61 @@
+---
+/**
+ * Native <details> accordion with a + that rotates to × when open.
+ */
+interface Props {
+  question: string;
+  open?: boolean;
+}
+const { question, open = false } = Astro.props;
+---
+
+<details class="faq" open={open}>
+  <summary class="faq__q">
+    <span>{question}</span>
+    <span class="faq__icon" aria-hidden="true">
+      +
+    </span>
+  </summary>
+  <div class="faq__a">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .faq {
+    border-top: 1px solid var(--c-border);
+  }
+  .faq:last-child {
+    border-bottom: 1px solid var(--c-border);
+  }
+  .faq__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 44px;
+    padding: 18px 0;
+    font-weight: 700;
+    color: var(--c-ink);
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+  .faq__icon {
+    flex: none;
+    color: var(--c-hl);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1;
+    transition: transform 0.25s ease;
+  }
+  .faq[open] .faq__icon {
+    transform: rotate(45deg);
+  }
+  .faq__a {
+    padding-bottom: 22px;
+    margin-top: -6px;
+  }
+</style>

@@ -1,45 +1,32 @@
 ---
 import Base from "../layouts/Base.astro";
-import Header from "../components/sections/Header.astro";
-import Hero from "../components/sections/Hero.astro";
-import StatsBar from "../components/sections/StatsBar.astro";
-import Problem from "../components/sections/Problem.astro";
-import Benchmark from "../components/sections/Benchmark.astro";
-import CalculatorSection from "../components/sections/CalculatorSection.astro";
-import CaseStudy from "../components/sections/CaseStudy.astro";
-import HowItWorks from "../components/sections/HowItWorks.astro";
-import WhatYouGet from "../components/sections/WhatYouGet.astro";
-import Timeline from "../components/sections/Timeline.astro";
-import Guarantee from "../components/sections/Guarantee.astro";
-import Testimonials from "../components/sections/Testimonials.astro";
-import WhoWeAre from "../components/sections/WhoWeAre.astro";
-import FlowRebuild from "../components/sections/FlowRebuild.astro";
-import Faq from "../components/sections/Faq.astro";
-import FinalCta from "../components/sections/FinalCta.astro";
-import Footer from "../components/sections/Footer.astro";
+import Button from "../components/ui/Button.astro";
+import Card from "../components/ui/Card.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import ImageSlot from "../components/ui/ImageSlot.astro";
+import EmbedSlot from "../components/ui/EmbedSlot.astro";
+import StatCard from "../components/ui/StatCard.astro";
+import CheckItem from "../components/ui/CheckItem.astro";
+import FaqItem from "../components/ui/FaqItem.astro";
 ---
 
-<Base
-  title="The 60-Day Email Engine | Convert With Clarity"
-  description="Placeholder description for the 60-Day Email Engine landing page."
->
-  <Header />
-  <main>
-    <Hero />
-    <StatsBar />
-    <Problem />
-    <Benchmark />
-    <CalculatorSection />
-    <CaseStudy />
-    <HowItWorks />
-    <WhatYouGet />
-    <Timeline />
-    <Guarantee />
-    <Testimonials />
-    <WhoWeAre />
-    <FlowRebuild />
-    <Faq />
-    <FinalCta />
+<Base title="Components" description="Component check">
+  <main id="main" class="section tone-dark">
+    <div class="container">
+      <SectionHeading eyebrow="Eyebrow">
+        Heading <span class="hl">highlight</span>
+      </SectionHeading>
+      <Button href="#">Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Card>
+        <StatCard value="+132%" label="Label" count />
+      </Card>
+      <ImageSlot label="Logo" height="44px" />
+      <EmbedSlot label="VSL video" aspect="16 / 9" />
+      <ul>
+        <CheckItem>Item</CheckItem>
+      </ul>
+      <FaqItem question="Q?">A</FaqItem>
+    </div>
   </main>
-  <Footer />
 </Base>
