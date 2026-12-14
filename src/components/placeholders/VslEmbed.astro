@@ -1,0 +1,25 @@
+---
+/**
+ * PLACEHOLDER: VSL embed
+ * --------------------------------------------------------------
+ * Replace the inner .placeholder with the video player embed
+ * (e.g. Wistia / Vimeo / YouTube iframe). Keep the 16:9 wrapper.
+ * Use a click-to-load poster (lite embed) so the player's JS does
+ * not block first paint.
+ */
+---
+
+<div class="vsl" data-placeholder="vsl">
+  <div class="placeholder vsl__frame">
+    <strong>VSL embed goes here</strong>
+    <span>16:9 video player</span>
+  </div>
+</div>
+
+<style>
+  .vsl__frame {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: var(--color-bg-alt);
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+// SECTION 01 — Header: logo, nav, "Book a call" button.
+const nav = [
+  { href: "#how-it-works", label: "How it works" },
+  { href: "#results", label: "Results" },
+  { href: "#faq", label: "FAQ" },
+];
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="#top" class="header__logo" aria-label="Convert With Clarity home">
+      <!-- PLACEHOLDER: swap for the real logo (SVG in /public) -->
+      Convert With Clarity
+    </a>
+    <nav class="header__nav" aria-label="Primary">
+      {nav.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+    <a href="#book" class="btn btn--small">
+      Book a call
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 64px;
+  }
+  .header__logo {
+    color: var(--color-ink);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .header__nav {
+    display: none;
+    gap: 2rem;
+  }
+  .header__nav a {
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .header__nav a:hover {
+    color: var(--color-ink);
+  }
+  @media (min-width: 768px) {
+    .header__nav {
+      display: flex;
+      margin-left: auto;
+    }
+  }
+</style>

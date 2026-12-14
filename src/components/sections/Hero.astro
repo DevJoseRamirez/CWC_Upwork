@@ -1,0 +1,40 @@
+---
+// SECTION 02 — Hero: headline, subline, VSL video embed, Book a call CTA.
+import VslEmbed from "../placeholders/VslEmbed.astro";
+---
+
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <span class="eyebrow">02 · Hero</span>
+    <h1 id="hero-title">Headline: the 60-Day Email Engine promise</h1>
+    <p class="hero__sub">
+      Subline: who it's for and the outcome, in one or two sentences.
+    </p>
+    <VslEmbed />
+    <a href="#book" class="btn">
+      Book a call
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: 3rem var(--section-space);
+  }
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 56rem;
+    text-align: center;
+  }
+  .hero__sub {
+    max-width: 38rem;
+    margin-bottom: 2rem;
+    font-size: 1.1875rem;
+  }
+  .hero :global(.vsl) {
+    width: 100%;
+    margin-bottom: 2rem;
+  }
+</style>
