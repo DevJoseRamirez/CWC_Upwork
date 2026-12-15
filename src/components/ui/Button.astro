@@ -10,9 +10,10 @@ interface Props {
   href?: string;
   variant?: "primary" | "secondary";
   tone?: "dark" | "light";
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
   type?: "button" | "submit";
   block?: boolean;
+  wide?: boolean; // min-width 240px (main CTAs)
   class?: string;
   [key: string]: unknown;
 }
@@ -24,6 +25,7 @@ const {
   size = "md",
   type = "button",
   block = false,
+  wide = false,
   class: className,
   ...rest
 } = Astro.props as Props & HTMLAttributes<"a">;
@@ -34,6 +36,7 @@ const classes = [
   `btn--${tone}`,
   `btn--${size}`,
   block && "btn--block",
+  wide && "btn--wide",
   className,
 ];
 ---
@@ -79,6 +82,14 @@ const classes = [
     min-height: 52px;
     padding: 14px 30px;
     font-size: 16px;
+  }
+  .btn--xl {
+    min-height: 54px;
+    padding: 16px 34px;
+    font-size: 17px;
+  }
+  .btn--wide {
+    min-width: 240px;
   }
   .btn--block {
     display: flex;

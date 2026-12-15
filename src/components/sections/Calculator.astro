@@ -1,4 +1,5 @@
 ---
+import Button from "../ui/Button.astro";
 import Eyebrow from "../ui/Eyebrow.astro";
 import { calculate, describe, fmtMoney, presets } from "../../lib/calculator";
 
@@ -69,7 +70,7 @@ const d = describe(r);
         </div>
       </div>
 
-      <div class="calc__result" aria-live="polite" aria-atomic="true">
+      <div class="calc__result" aria-live="polite">
         <p class="calc__result-label">Added revenue in 60 days</p>
         <p class="calc__total" data-out-total>
           {fmtMoney(r.added)}
@@ -103,6 +104,9 @@ const d = describe(r);
           </b>
           <span data-out-status>{d.status}</span>
         </p>
+        <Button href="#book" block class="calc__cta">
+          Book a call to confirm your number
+        </Button>
       </div>
     </div>
   </div>
@@ -220,11 +224,12 @@ const d = describe(r);
 <style>
   .calc-head {
     max-width: 760px;
-    margin: 0 auto 44px;
+    margin: 0 auto 40px;
     text-align: center;
   }
   .calc-formula {
-    margin-top: 12px;
+    max-width: 620px;
+    margin: 12px auto 0;
     color: var(--ink-light);
     font-weight: 600;
   }
@@ -232,7 +237,7 @@ const d = describe(r);
   .calc {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 28px;
     padding: 22px;
     border-radius: var(--radius-xl);
     background: var(--light-surface);
@@ -241,14 +246,14 @@ const d = describe(r);
   @media (min-width: 861px) {
     .calc {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 48px;
-      padding: 40px;
+      gap: 40px;
+      padding: 32px;
     }
   }
   .calc__inputs {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 20px;
   }
   .calc__label {
     font-size: 14px;
@@ -292,7 +297,7 @@ const d = describe(r);
   }
   @media (min-width: 861px) {
     .calc__result {
-      padding: 28px;
+      padding: 26px;
     }
   }
   .calc__result-label {
@@ -320,7 +325,7 @@ const d = describe(r);
   }
   .calc__bar {
     display: flex;
-    height: 32px;
+    height: 30px;
     overflow: hidden;
     border-radius: 8px;
     background: var(--dark-input-border);
@@ -343,6 +348,9 @@ const d = describe(r);
   .calc__lead--stretch,
   .calc__lead--zero {
     color: var(--accent-eyebrow);
+  }
+  .calc__result :global(.calc__cta) {
+    margin-top: 4px;
   }
   .calc__lead:empty {
     display: none;

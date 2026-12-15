@@ -1,0 +1,27 @@
+---
+// Phones only: a "Book a call" bar pinned to the bottom of the screen.
+import Button from "../ui/Button.astro";
+---
+
+<div class="mcta">
+  <Button href="#book" size="lg" block>
+    Book a call →
+  </Button>
+</div>
+
+<style>
+  .mcta {
+    position: sticky;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+    background: rgba(14, 16, 19, 0.94);
+    border-top: 1px solid var(--dark-border);
+  }
+  @media (min-width: 861px) {
+    .mcta {
+      display: none;
+    }
+  }
+</style>

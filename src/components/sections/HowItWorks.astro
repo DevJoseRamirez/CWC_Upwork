@@ -28,7 +28,7 @@ const messages = [
 ];
 ---
 
-<section id="how" class="tone-dark how" aria-labelledby="how-title">
+<section id="how" class="section tone-dark how" aria-labelledby="how-title">
   <div class="container split">
     <div class="reveal">
       <Eyebrow>How it works</Eyebrow>
@@ -66,11 +66,8 @@ const messages = [
 </section>
 
 <style>
-  .how {
-    padding: var(--section-pad) 0 56px;
-  }
   .how__title {
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
   .how__steps {
     margin: 0;
@@ -78,7 +75,7 @@ const messages = [
     list-style: none;
   }
   .how__steps li {
-    padding: 22px 0;
+    padding: 20px 0;
     border-top: 1px solid var(--dark-line);
   }
   .how__steps li:last-child {
@@ -99,7 +96,7 @@ const messages = [
   }
 
   .how__demo {
-    padding: 22px;
+    padding: 22px 18px;
     border: 1px solid var(--dark-border);
     border-radius: var(--radius-xl);
     background: var(--dark-surface);
@@ -107,11 +104,11 @@ const messages = [
   }
   @media (min-width: 861px) {
     .how__demo {
-      padding: 28px;
+      padding: 24px;
     }
   }
   .how__demo-title {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     color: var(--muted-dark-2);
     font-size: 13px;
     font-weight: 700;
@@ -119,21 +116,23 @@ const messages = [
   .how__messages {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
   .how__messages li {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 14px;
-    padding: 16px;
+    gap: 12px;
+    padding: 14px;
     border-radius: 14px;
     background: var(--dark-surface-2);
   }
   .how__messages p {
     color: var(--ink-dark);
+    font-size: 15px;
     font-weight: 600;
   }
   .chip {
@@ -150,7 +149,7 @@ const messages = [
     color: #fff;
   }
   .how__note {
-    margin-top: 20px;
+    margin-top: 18px;
     color: var(--muted-dark);
     font-size: 14px;
   }

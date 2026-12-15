@@ -59,8 +59,8 @@ const categories = [
         <div class="cat reveal">
           <div class="cat__head">
             <svg
-              width="30"
-              height="30"
+              width="28"
+              height="28"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -83,12 +83,13 @@ const categories = [
     </div>
 
     <p class="emails-title">Emails we’ve built</p>
-    <div class="grid grid-4" data-reveal-group>
+    <div class="grid grid-m2 grid-4 designs" data-reveal-group>
       {[0, 1, 2, 3].map(() => (
         <ImageSlot
           label="Email design"
           aspect="3 / 5"
           radius="16px"
+          textSize="14px"
           bordered
           class="reveal"
         />
@@ -101,9 +102,9 @@ const categories = [
   .cats {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     max-width: 1000px;
-    margin: 44px auto 0;
+    margin: 40px auto 0;
   }
   .cat {
     display: grid;
@@ -125,8 +126,8 @@ const categories = [
     color: var(--accent-eyebrow);
   }
   .cat__head h3 {
-    margin-top: 14px;
-    font-size: 22px;
+    margin-top: 12px;
+    font-size: 21px;
     line-height: 1.2;
   }
   .cat__items {
@@ -140,19 +141,23 @@ const categories = [
     border-top: 1px solid var(--dark-border);
   }
   @media (min-width: 861px) {
-    .cat__head,
-    .cat__items {
-      padding: 28px;
-    }
     .cat__items {
       border-top: 0;
       border-left: 1px solid var(--dark-border);
     }
   }
   .emails-title {
-    margin: 72px 0 20px;
+    margin: 64px 0 18px;
     color: var(--accent-eyebrow);
     font-size: 13px;
     font-weight: 600;
+  }
+  .designs {
+    --gap: 12px;
+  }
+  @media (min-width: 861px) {
+    .designs {
+      --gap: 20px;
+    }
   }
 </style>

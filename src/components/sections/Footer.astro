@@ -4,7 +4,7 @@ const year = new Date().getFullYear();
 
 <footer class="footer tone-dark">
   <div class="container">
-    <div class="grid grid-4 footer__grid">
+    <div class="footer__grid">
       <div>
         <p class="footer__brand">Convert With Clarity</p>
         <p class="footer__muted">
@@ -41,37 +41,6 @@ const year = new Date().getFullYear();
           <li class="footer__muted footer__plain">[Contact email]</li>
         </ul>
       </nav>
-      <form
-        class="footer__form"
-        data-lead-form="footer-checklist"
-        data-success="Sent. Check your inbox."
-      >
-        <label class="footer__heading" for="footer-email">
-          Get the free checklist
-        </label>
-        <div class="footer__row">
-          <input
-            id="footer-email"
-            name="email"
-            type="email"
-            class="input footer__input"
-            autocomplete="email"
-            placeholder="you@yourstore.com"
-            required
-            data-name="Email address"
-            aria-describedby="footer-email-error"
-          />
-          <button
-            type="submit"
-            class="footer__submit"
-            aria-label="Get the free checklist"
-          >
-            →
-          </button>
-        </div>
-        <p class="field-error" id="footer-email-error" aria-live="polite"></p>
-        <p class="form-status" data-form-status role="status"></p>
-      </form>
     </div>
     <div class="footer__bottom">
       <p>© {year} Convert With Clarity</p>
@@ -89,15 +58,22 @@ const year = new Date().getFullYear();
 
 <style>
   .footer {
-    padding: 64px 0 32px;
+    padding: 56px 0 28px;
     background: var(--footer-bg);
     border-top: 1px solid var(--dark-line);
   }
   .footer__grid {
-    --gap: 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  @media (min-width: 861px) {
+    .footer__grid {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
   }
   .footer__brand {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     color: var(--ink-dark);
     font-weight: 800;
   }
@@ -106,7 +82,6 @@ const year = new Date().getFullYear();
     font-size: 14px;
   }
   .footer__heading {
-    display: block;
     margin-bottom: 4px;
     color: var(--ink-dark);
     font-size: 14px;
@@ -136,47 +111,14 @@ const year = new Date().getFullYear();
     align-items: center;
     min-height: 44px;
   }
-  .footer__form .footer__heading {
-    margin-bottom: 10px;
-  }
-  .footer__row {
-    display: flex;
-    gap: 8px;
-  }
-  .footer__input {
-    flex: 1;
-    min-width: 0;
-    min-height: 44px;
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-size: 16px;
-  }
-  .footer__submit {
-    min-width: 48px;
-    min-height: 44px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--accent-btn);
-    color: #fff;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .footer__submit:hover {
-    background: var(--accent-light);
-  }
-  .footer__form .field-error,
-  .footer__form .form-status {
-    margin-top: 8px;
-  }
   .footer__bottom {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-top: 48px;
-    padding-top: 24px;
+    margin-top: 40px;
+    padding-top: 22px;
     border-top: 1px solid var(--dark-line);
     color: var(--muted-dark);
     font-size: 13px;

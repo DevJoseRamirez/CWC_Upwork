@@ -1,24 +1,8 @@
 ---
 import Button from "../ui/Button.astro";
-import Card from "../ui/Card.astro";
 import EmbedSlot from "../ui/EmbedSlot.astro";
 import ImageSlot from "../ui/ImageSlot.astro";
 import StatCard from "../ui/StatCard.astro";
-
-const steps = [
-  {
-    title: "Book a call",
-    text: "We look at your Klaviyo and Shopify numbers together.",
-  },
-  {
-    title: "Baseline and kickoff",
-    text: "Your last 60 days documented. Day 1 starts once we have access.",
-  },
-  {
-    title: "60 days, measured",
-    text: "Weekly reports. Hit the number or get every dollar back.",
-  },
-];
 
 const stats = [
   { value: "+132%", label: "Email revenue, first 60 days" },
@@ -27,14 +11,12 @@ const stats = [
   { value: "+6,299", label: "Net email subscribers" },
 ];
 
-const logos = Array.from({ length: 5 }, (_, i) => ({ label: "Logo", key: i }));
+const logos = Array.from({ length: 5 }, () => "Logo");
 ---
 
 <section id="top" class="hero tone-dark" aria-labelledby="hero-title">
   <div class="container hero__intro">
-    <p class="hero__pill">
-      60-Day Email Engine · for Shopify stores on Klaviyo
-    </p>
+    <p class="hero__pill">60-Day Email Engine · Shopify + Klaviyo</p>
     <h1 id="hero-title" class="hero__title">
       We’ll add <span class="hl">$100,000 in email revenue</span> to your store
       in 60 days, or you get every dollar back
@@ -74,137 +56,19 @@ const logos = Array.from({ length: 5 }, (_, i) => ({ label: "Logo", key: i }));
       <EmbedSlot label="VSL video" aspect="16 / 9" />
     </div>
 
-    <div class="hero__ctas">
-      <Button href="#book" size="lg">
-        Book a call →
-      </Button>
-      <Button href="#results" variant="secondary" size="lg">
-        See the case study
-      </Button>
-    </div>
+    <Button href="#book" size="xl" wide class="hero__cta">
+      Book a call →
+    </Button>
   </div>
 
   <div class="container hero__more">
-    <div class="grid grid-2 hero__cards" data-reveal-group>
-      <Card radius="xl" class="reveal">
-        <p class="card-label">FREE · 2 MINUTES</p>
-        <h2 class="card-title">See if your store qualifies</h2>
-        <p class="card-intro">
-          Tell us where email sits today. We’ll come back with your number.
-        </p>
-        <form
-          class="qualify"
-          data-lead-form="qualify"
-          data-success="Thanks. We’ll come back with your number."
-        >
-          <div class="field">
-            <label class="label" for="q-url">
-              Store URL
-            </label>
-            <input
-              id="q-url"
-              name="store_url"
-              class="input"
-              type="text"
-              inputmode="url"
-              autocomplete="url"
-              placeholder="yourstore.com"
-              required
-              pattern="(https?://)?([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}(/.*)?"
-              data-name="Store URL"
-              data-pattern-message="Enter your store’s web address, e.g. yourstore.com."
-              aria-describedby="q-url-error"
-            />
-            <p class="field-error" id="q-url-error" aria-live="polite"></p>
-          </div>
-          <div class="grid grid-2 qualify__row">
-            <div class="field">
-              <label class="label" for="q-rev">
-                Monthly revenue
-              </label>
-              <input
-                id="q-rev"
-                name="monthly_revenue"
-                class="input"
-                type="text"
-                placeholder="$250K–$500K"
-                required
-                data-name="Monthly revenue"
-                aria-describedby="q-rev-error"
-              />
-              <p class="field-error" id="q-rev-error" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label class="label" for="q-share">
-                Email share
-              </label>
-              <input
-                id="q-share"
-                name="email_share"
-                class="input"
-                type="text"
-                placeholder="About 20%"
-                required
-                data-name="Email share"
-                aria-describedby="q-share-error"
-              />
-              <p class="field-error" id="q-share-error" aria-live="polite"></p>
-            </div>
-          </div>
-          <div class="field">
-            <label class="label" for="q-email">
-              Work email
-            </label>
-            <input
-              id="q-email"
-              name="email"
-              class="input"
-              type="email"
-              autocomplete="email"
-              placeholder="you@yourstore.com"
-              required
-              data-name="Work email"
-              aria-describedby="q-email-error"
-            />
-            <p class="field-error" id="q-email-error" aria-live="polite"></p>
-          </div>
-          <Button type="submit" block>
-            Check my store
-          </Button>
-          <p class="form-status" data-form-status role="status"></p>
-        </form>
-      </Card>
-
-      <Card radius="xl" class="reveal steps-card">
-        <p class="card-label">HOW IT STARTS</p>
-        <h2 class="card-title">From first call to day 60 in 3 steps</h2>
-        <div class="progress" aria-hidden="true">
-          <span class="progress__dot">1</span>
-          <span class="progress__line"></span>
-          <span class="progress__dot">2</span>
-          <span class="progress__line"></span>
-          <span class="progress__dot progress__dot--active">3</span>
-        </div>
-        <ol class="steps">
-          {steps.map((s, i) => (
-            <li>
-              <p class="steps__title">
-                {i + 1}. {s.title}
-              </p>
-              <p class="steps__text">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Card>
-    </div>
-
     <p class="logos-title">STORES WE’VE WORKED WITH</p>
     <div class="logos" role="region" aria-label="Stores we’ve worked with">
       <div class="logos__track">
         <div class="logos__group">
           {logos.map((l) => (
             <ImageSlot
-              label={l.label}
+              label={l}
               width="200px"
               height="44px"
               radius="8px"
@@ -215,7 +79,7 @@ const logos = Array.from({ length: 5 }, (_, i) => ({ label: "Logo", key: i }));
         <div class="logos__group" aria-hidden="true">
           {logos.map((l) => (
             <ImageSlot
-              label={l.label}
+              label={l}
               width="200px"
               height="44px"
               radius="8px"
@@ -226,7 +90,7 @@ const logos = Array.from({ length: 5 }, (_, i) => ({ label: "Logo", key: i }));
       </div>
     </div>
 
-    <div class="grid grid-4 hero__stats" data-reveal-group>
+    <div class="grid grid-m2 grid-4 hero__stats" data-reveal-group>
       {stats.map((s) => (
         <StatCard value={s.value} label={s.label} count class="reveal" />
       ))}
@@ -238,16 +102,16 @@ const logos = Array.from({ length: 5 }, (_, i) => ({ label: "Logo", key: i }));
   .hero {
     position: relative;
     overflow: hidden;
-    padding: 56px 0 64px;
+    padding: 48px 0 64px;
     background: radial-gradient(
-      60% 45% at 50% 14%,
+      60% 40% at 50% 12%,
       var(--glow-1) 0%,
       var(--dark-bg) 70%
     );
   }
   @media (min-width: 861px) {
     .hero {
-      padding: 88px 0 80px;
+      padding: 88px 0 96px;
     }
   }
   .hero__intro {
@@ -281,7 +145,7 @@ const logos = Array.from({ length: 5 }, (_, i) => ({ label: "Logo", key: i }));
   }
   .hero__sub {
     max-width: 640px;
-    font-size: 18px;
+    font-size: 17px;
     color: var(--muted-dark-2);
   }
   @media (min-width: 861px) {
@@ -327,7 +191,7 @@ const logos = Array.from({ length: 5 }, (_, i) => ({ label: "Logo", key: i }));
   .browser {
     width: 100%;
     max-width: 900px;
-    margin-top: 10px;
+    margin-top: 8px;
     overflow: hidden;
     background: var(--dark-surface);
     border: 1px solid var(--dark-red-border);
@@ -338,7 +202,7 @@ const logos = Array.from({ length: 5 }, (_, i) => ({ label: "Logo", key: i }));
     display: flex;
     align-items: center;
     gap: 7px;
-    padding: 12px 16px;
+    padding: 11px 14px;
     border-bottom: 1px solid var(--dark-border);
   }
   .browser__bar > span:not(.browser__url) {
@@ -349,108 +213,23 @@ const logos = Array.from({ length: 5 }, (_, i) => ({ label: "Logo", key: i }));
   }
   .browser__url {
     margin: 0 auto;
-    padding: 4px 14px;
+    padding: 3px 12px;
     border-radius: var(--radius-pill);
     background: var(--dark-bg);
     color: var(--muted-dark);
     font-size: 12px;
   }
 
-  .hero__ctas {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
+  .hero__intro :global(.hero__cta) {
     margin-top: 6px;
   }
 
   .hero__more {
-    margin-top: 56px;
-  }
-
-  .card-label {
-    margin-bottom: 4px;
-    color: var(--accent-eyebrow);
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .card-title {
-    margin-bottom: 6px;
-    font-size: 24px;
-    line-height: 1.2;
-    font-weight: 800;
-  }
-  .card-intro {
-    margin-bottom: 18px;
-    font-size: 14px;
-  }
-
-  .qualify {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .qualify__row {
-    --gap: 12px;
-  }
-  .qualify :global(.btn) {
-    margin-top: 6px;
-  }
-
-  .steps-card {
-    display: flex;
-    flex-direction: column;
-  }
-  .steps-card .card-title {
-    margin-bottom: 22px;
-  }
-  .progress {
-    display: flex;
-    align-items: center;
-    margin-bottom: 26px;
-  }
-  .progress__dot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--dark-surface-2);
-    border: 1px solid var(--dark-red-border);
-    color: var(--ink-dark);
-    font-weight: 800;
-  }
-  .progress__dot--active {
-    background: var(--accent-btn);
-    border-color: var(--accent-btn);
-    color: #fff;
-  }
-  .progress__line {
-    flex: 1;
-    height: 2px;
-    background: var(--dark-input-border);
-  }
-  .steps {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .steps__title {
-    font-weight: 700;
-    color: var(--ink-dark);
-  }
-  .steps__text {
-    margin-top: 2px;
-    font-size: 14px;
+    margin-top: 72px;
   }
 
   .logos-title {
-    margin: 64px 0 18px;
+    margin-bottom: 18px;
     text-align: center;
     color: var(--muted-dark);
     font-size: 12px;
@@ -481,22 +260,39 @@ const logos = Array.from({ length: 5 }, (_, i) => ({ label: "Logo", key: i }));
       transform: translateX(-50%);
     }
   }
+  /* No motion: show the logos as a static grid (3 per row on phones, 5 on desktop) */
   @media (prefers-reduced-motion: reduce) {
     .logos__track {
+      display: block;
       width: auto;
     }
     .logos__group {
-      flex-wrap: wrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
       padding-right: 0;
+    }
+    .logos__group > :global(*) {
+      width: 100% !important; /* beat ImageSlot's inline fixed width */
     }
     .logos__group[aria-hidden="true"] {
       display: none;
     }
   }
+  @media (prefers-reduced-motion: reduce) and (min-width: 861px) {
+    .logos__group {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
 
   .hero__stats {
-    --gap: 14px;
+    --gap: 12px;
     margin-top: 28px;
+  }
+  @media (min-width: 861px) {
+    .hero__stats {
+      --gap: 14px;
+    }
   }
 </style>

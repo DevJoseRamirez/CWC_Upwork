@@ -1,4 +1,5 @@
 ---
+import Button from "../ui/Button.astro";
 import Eyebrow from "../ui/Eyebrow.astro";
 import ImageSlot from "../ui/ImageSlot.astro";
 
@@ -139,7 +140,13 @@ const reviews = [
       </p>
     </div>
 
-    <div class="grid grid-3" data-reveal-group>
+    <div
+      class="vids"
+      data-reveal-group
+      role="region"
+      aria-label="Client videos"
+      tabindex="0"
+    >
       {[0, 1, 2].map(() => (
         <ImageSlot
           label="Client video"
@@ -161,13 +168,19 @@ const reviews = [
         </figure>
       ))}
     </div>
+
+    <div class="results__cta reveal">
+      <Button href="#book" tone="light" size="lg" wide>
+        Book a call →
+      </Button>
+    </div>
   </div>
 </section>
 
 <style>
   .results__intro {
     max-width: 640px;
-    margin: 12px 0 40px;
+    margin: 12px 0 36px;
   }
 
   .case {
@@ -177,11 +190,11 @@ const reviews = [
     box-shadow: var(--card-shadow);
   }
   .case__body {
-    padding: 22px;
+    padding: 20px 22px;
   }
   .case__value {
     color: var(--ink-light);
-    font-size: 34px;
+    font-size: 32px;
     font-weight: 900;
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -195,8 +208,8 @@ const reviews = [
   }
 
   .breakdown {
-    margin-top: 20px;
-    padding: 0 24px;
+    margin-top: 16px;
+    padding: 0 22px;
     border-radius: 16px;
     background: var(--light-surface);
   }
@@ -228,7 +241,7 @@ const reviews = [
   }
   table {
     width: 100%;
-    min-width: 560px;
+    min-width: 520px;
     border-collapse: collapse;
     font-size: 15px;
   }
@@ -263,12 +276,12 @@ const reviews = [
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 20px;
-    margin: 80px 0 28px;
+    gap: 16px;
+    margin: 72px 0 24px;
   }
   @media (min-width: 861px) {
     .says {
-      margin-top: 96px;
+      margin-top: 88px;
     }
   }
   .says__badge {
@@ -276,7 +289,7 @@ const reviews = [
     border-radius: var(--radius-pill);
     background: var(--light-surface);
     color: var(--ink-light);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
   }
   .says__stars {
@@ -284,11 +297,12 @@ const reviews = [
   }
 
   .reviews {
-    margin-top: 20px;
+    --gap: 16px;
+    margin-top: 16px;
   }
   .review {
     margin: 0;
-    padding: 26px;
+    padding: 24px;
     border-radius: var(--radius-md);
     background: var(--light-surface);
   }
@@ -303,7 +317,40 @@ const reviews = [
     color: var(--ink-light);
   }
   .review figcaption {
-    margin-top: 18px;
+    margin-top: 16px;
     font-size: 13px;
+  }
+
+  /* Client videos: 3-up grid on desktop, swipeable row on phones */
+  .vids {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .vids::-webkit-scrollbar {
+    display: none;
+  }
+  .vids.vids > :global(*) {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 861px) {
+    .vids {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+  }
+
+  .results__cta {
+    margin-top: 40px;
+    text-align: center;
   }
 </style>

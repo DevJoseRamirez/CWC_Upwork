@@ -58,8 +58,8 @@
   --radius-pill: 999px;
   --container: 1200px;
   --gutter: 20px;
-  --section-pad: 80px;
-  --header-h: 68px;
+  --section-pad: 72px;
+  --header-h: 64px;
 
   --font-sans:
     "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Arial,
@@ -201,7 +201,7 @@ strong {
 
 /* Section titles */
 .h2 {
-  font-size: 34px;
+  font-size: 32px;
   line-height: 1.08;
   letter-spacing: -0.025em;
   font-weight: 900;
@@ -219,7 +219,7 @@ strong {
     font-size: 44px;
   }
   .h3-lg {
-    font-size: 32px;
+    font-size: 30px;
   }
 }
 
@@ -229,10 +229,14 @@ strong {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--gap, 20px);
 }
+/* Two columns on phones too (stats, timeline, email designs) */
+.grid-m2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 48px;
+  gap: 36px;
   align-items: start;
 }
 @media (min-width: 861px) {

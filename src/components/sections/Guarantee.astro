@@ -1,0 +1,61 @@
+---
+import Button from "../ui/Button.astro";
+import Eyebrow from "../ui/Eyebrow.astro";
+---
+
+<section
+  id="guarantee"
+  class="section tone-dark guarantee-section"
+  aria-labelledby="guarantee-title"
+>
+  <div class="container guarantee-wrap">
+    <div class="guarantee reveal">
+      <Eyebrow align="center">The guarantee</Eyebrow>
+      <h2 class="h2 guarantee__title" id="guarantee-title">
+        Hit the number we agree on, or you get every dollar back
+      </h2>
+      <p class="guarantee__text">
+        Measured in your Klaviyo: Placed Order revenue from flows and campaigns,
+        SMS excluded, against the 60 days before kickoff. No tiers, no formula,
+        no carve-outs. One flat fee. No retainer, no contract.
+      </p>
+      <Button href="#book" size="lg" wide>
+        Book a call →
+      </Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .guarantee-section {
+    background: radial-gradient(
+      55% 70% at 50% 50%,
+      var(--glow-2) 0%,
+      var(--dark-bg) 75%
+    );
+  }
+  .guarantee-wrap {
+    max-width: calc(920px + var(--gutter) * 2);
+  }
+  .guarantee {
+    padding: 28px 22px;
+    border: 1px solid var(--dark-red-border);
+    border-radius: var(--radius-xl);
+    background: var(--dark-surface);
+    box-shadow: 0 0 90px rgba(224, 50, 31, 0.18);
+    text-align: center;
+  }
+  @media (min-width: 861px) {
+    .guarantee {
+      padding: 48px;
+    }
+  }
+  .guarantee__title {
+    max-width: 760px;
+    margin: 0 auto 20px;
+  }
+  .guarantee__text {
+    max-width: 680px;
+    margin: 0 auto 28px;
+  }
+</style>

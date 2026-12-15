@@ -16,20 +16,6 @@ const engine = [
   "Cohort-triggered flows and campaigns",
   "Hit the number or every dollar back",
 ];
-const report = [
-  { label: "Added revenue", value: "$[XX,XXX]" },
-  { label: "List growth", value: "+[X,XXX]" },
-  { label: "Repeat rate", value: "[XX]%" },
-];
-const bars = [
-  { h: 38, kind: "base" },
-  { h: 42, kind: "base" },
-  { h: 52, kind: "prog" },
-  { h: 61, kind: "prog" },
-  { h: 72, kind: "prog" },
-  { h: 80, kind: "prog" },
-  { h: 100, kind: "latest" },
-];
 ---
 
 <section class="section tone-light" aria-labelledby="compare-title">
@@ -61,56 +47,23 @@ const bars = [
         </ul>
       </div>
     </div>
-
-    <div class="split report-row">
-      <div class="reveal">
-        <h3 class="h3-lg report-row__title">Every week, not just day 60</h3>
-        <p>
-          A short Loom each week shows what went out, what it earned, and where
-          you stand against your baseline.
-        </p>
-        <p class="report-row__p2">You approve drafts. We do the rest.</p>
-      </div>
-      <div class="report reveal">
-        <div class="report__head">
-          <p class="report__title">Weekly report</p>
-          <p class="report__tag">Sample layout</p>
-        </div>
-        <div class="grid grid-3 report__stats">
-          {report.map((r) => (
-            <div class="report__stat">
-              <p class="report__stat-label">{r.label}</p>
-              <p class="report__stat-value">{r.value}</p>
-            </div>
-          ))}
-        </div>
-        <div class="report__chart" aria-hidden="true">
-          {bars.map((b) => (
-            <span class={`bar bar--${b.kind}`} style={`height:${b.h}%`} />
-          ))}
-        </div>
-        <p class="report__caption">
-          Weekly email revenue: baseline in grey, program weeks in black, latest
-          in red
-        </p>
-      </div>
-    </div>
   </div>
 </section>
 
 <style>
   .compare {
+    --gap: 16px;
     max-width: 960px;
-    margin: 44px auto 0;
+    margin: 40px auto 0;
   }
   .compare__card {
-    padding: 26px;
+    padding: 22px;
     border-radius: var(--radius-lg);
     font-size: 15px;
   }
   @media (min-width: 861px) {
     .compare__card {
-      padding: 30px;
+      padding: 32px;
     }
   }
   .compare__card--typical {
@@ -140,93 +93,5 @@ const bars = [
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .report-row {
-    align-items: center;
-    margin-top: 72px;
-  }
-  @media (min-width: 861px) {
-    .report-row {
-      margin-top: 96px;
-    }
-  }
-  .report-row__title {
-    margin-bottom: 16px;
-  }
-  .report-row__p2 {
-    margin-top: 12px;
-  }
-  .report {
-    padding: 22px;
-    border-radius: var(--radius-xl);
-    background: var(--light-surface);
-    box-shadow: 0 10px 30px rgba(20, 24, 29, 0.08);
-  }
-  @media (min-width: 861px) {
-    .report {
-      padding: 32px;
-    }
-  }
-  .report__head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-  .report__title {
-    color: var(--ink-light);
-    font-weight: 800;
-  }
-  .report__tag {
-    padding: 6px 12px;
-    border-radius: var(--radius-pill);
-    background: var(--light-bg);
-    color: var(--muted-light);
-    font-size: 12px;
-  }
-  .report__stats {
-    --gap: 12px;
-  }
-  .report__stat {
-    padding: 16px;
-    border-radius: var(--radius-sm);
-    background: var(--light-bg);
-  }
-  .report__stat-label {
-    font-size: 12px;
-  }
-  .report__stat-value {
-    margin-top: 4px;
-    color: var(--ink-light);
-    font-size: 22px;
-    font-weight: 800;
-  }
-  .report__chart {
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    height: 130px;
-    margin-top: 24px;
-    border-bottom: 1px solid var(--light-slot);
-  }
-  .bar {
-    flex: 1;
-    border-radius: 6px 6px 0 0;
-  }
-  .bar--base {
-    background: var(--light-border);
-  }
-  .bar--prog {
-    background: var(--ink-light);
-  }
-  .bar--latest {
-    background: var(--accent-light);
-  }
-  .report__caption {
-    margin-top: 10px;
-    color: var(--muted-light);
-    font-size: 12px;
   }
 </style>

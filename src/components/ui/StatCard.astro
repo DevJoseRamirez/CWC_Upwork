@@ -38,7 +38,7 @@ const {
     min-width: 0;
   }
   .stat--surface {
-    padding: 22px;
+    padding: 20px;
     border-radius: 16px;
     background: var(--c-surface);
     border: 1px solid var(--c-border);
@@ -53,14 +53,13 @@ const {
     font-weight: 900;
     letter-spacing: -0.02em;
     line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
   }
   .stat__value--accent {
     color: var(--c-hl);
   }
   .stat--lg .stat__value {
-    font-size: 32px;
+    font-size: 26px;
   }
   .stat--md .stat__value {
     font-size: 34px;
@@ -68,7 +67,12 @@ const {
   .stat--sm .stat__value {
     font-size: 24px;
   }
-  @media (min-width: 1024px) {
+  @media (max-width: 379px) {
+    .stat--lg .stat__value {
+      font-size: 22px;
+    }
+  }
+  @media (min-width: 861px) {
     .stat--lg .stat__value {
       font-size: 38px;
     }
