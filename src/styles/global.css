@@ -199,6 +199,25 @@ strong {
 .hl {
   color: var(--c-hl);
 }
+/* Dark sections: highlighted words get a red gradient sheen (darker edges, bright middle).
+   Darkest stop #C8140D still clears 3:1 on #0E1013 (large text). Solid red is the fallback. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .tone-dark .hl {
+    background-image: linear-gradient(
+      90deg,
+      #c8140d 0%,
+      #ff4b38 50%,
+      #c8140d 100%
+    );
+    /* each wrapped line gets its own full sweep */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
 
 /* Section titles */
 .h2 {
