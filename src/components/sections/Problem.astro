@@ -140,6 +140,13 @@ import Eyebrow from "../ui/Eyebrow.astro";
       padding: 32px;
     }
   }
+  /* Light border on the cards (doubled class beats Card's own border rule) */
+  .problem__cards :global(.problem__card.problem__card) {
+    border: 1px solid var(--light-border);
+  }
+  .problem__cards :global(.card--inverse.problem__card) {
+    border-color: var(--dark-input-border);
+  }
   .problem__top {
     display: flex;
     justify-content: space-between;
