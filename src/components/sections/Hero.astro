@@ -16,7 +16,6 @@ const logos = Array.from({ length: 5 }, () => "Logo");
 
 <section id="top" class="hero tone-dark" aria-labelledby="hero-title">
   <div class="container hero__intro">
-    <p class="hero__pill">60-Day Email Engine · Shopify + Klaviyo</p>
     <h1 id="hero-title" class="hero__title">
       We’ll add <span class="hl">$100,000 in email revenue</span> to your store
       in 60 days, or you get every dollar back
@@ -53,8 +52,11 @@ const logos = Array.from({ length: 5 }, () => "Logo");
       <EmbedSlot label="VSL video" aspect="16 / 9" />
     </div>
 
-    <Button href="#book" size="xl" wide class="hero__cta">
-      Book a call →
+    <Button href="#book" variant="cta" size="xl" wide class="hero__cta">
+      Book a call{" "}
+      <span class="btn__chev" aria-hidden="true">
+        ›
+      </span>
     </Button>
   </div>
 
@@ -100,7 +102,7 @@ const logos = Array.from({ length: 5 }, () => "Logo");
     position: relative;
     overflow: hidden;
     /* top padding includes the floating header */
-    padding: calc(48px + var(--header-h) + var(--header-gap)) 0 64px;
+    padding: calc(28px + var(--header-h) + var(--header-gap)) 0 64px;
     background: radial-gradient(
       60% 40% at 50% 12%,
       var(--glow-1) 0%,
@@ -109,7 +111,7 @@ const logos = Array.from({ length: 5 }, () => "Logo");
   }
   @media (min-width: 861px) {
     .hero {
-      padding: calc(88px + var(--header-h) + var(--header-gap)) 0 96px;
+      padding: calc(48px + var(--header-h) + var(--header-gap)) 0 96px;
     }
   }
   .hero__intro {
@@ -119,16 +121,8 @@ const logos = Array.from({ length: 5 }, () => "Logo");
     gap: 22px;
     text-align: center;
   }
-  .hero__pill {
-    padding: 6px 14px;
-    border: 1px solid var(--dark-red-border-2);
-    border-radius: var(--radius-pill);
-    color: var(--accent-soft);
-    font-size: 13px;
-    font-weight: 600;
-  }
   .hero__title {
-    max-width: 980px;
+    max-width: 900px;
     font-size: 38px;
     line-height: 1.06;
     letter-spacing: -0.035em;
@@ -137,8 +131,8 @@ const logos = Array.from({ length: 5 }, () => "Logo");
   }
   @media (min-width: 861px) {
     .hero__title {
-      font-size: 62px;
-      line-height: 1.04;
+      font-size: 54px;
+      line-height: 1.05;
     }
   }
   .hero__sub {
@@ -188,7 +182,7 @@ const logos = Array.from({ length: 5 }, () => "Logo");
 
   .browser {
     width: 100%;
-    max-width: 900px;
+    max-width: 720px;
     margin-top: 8px;
     overflow: hidden;
     background: var(--dark-surface);

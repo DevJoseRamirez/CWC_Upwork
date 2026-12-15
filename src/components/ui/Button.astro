@@ -8,7 +8,7 @@ import type { HTMLAttributes } from "astro/types";
 
 interface Props {
   href?: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "cta"; // cta: glossy red, rounded-rect (hero)
   tone?: "dark" | "light";
   size?: "sm" | "md" | "lg" | "xl";
   type?: "button" | "submit";
@@ -109,6 +109,27 @@ const classes = [
   }
   .btn--primary.btn--light:hover {
     background: var(--accent-light-hover);
+  }
+
+  /* Glossy red CTA: gradient at rest, solid bright red on hover */
+  .btn--cta {
+    border-radius: 10px;
+    border-color: #9e0c08;
+    background: linear-gradient(180deg, #e51a12 0%, #b60f0b 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 6px 18px rgba(229, 26, 18, 0.25);
+    color: #fff;
+  }
+  .btn--cta:hover {
+    background: #e51a12;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 8px 26px rgba(229, 26, 18, 0.45);
+  }
+  .btn__chev {
+    font-size: 1.25em;
+    line-height: 1;
   }
 
   .btn--secondary.btn--dark {
