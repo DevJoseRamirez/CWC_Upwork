@@ -110,7 +110,7 @@ const logos = Array.from({ length: 5 }, (_, i) => ({ label: "Logo", key: i }));
               autocomplete="url"
               placeholder="yourstore.com"
               required
-              pattern="^(https?://)?([A-Za-z0-9-]+\.)+[A-Za-z]{2,}(/.*)?$"
+              pattern="(https?://)?([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}(/.*)?"
               data-name="Store URL"
               data-pattern-message="Enter your store’s web address, e.g. yourstore.com."
               aria-describedby="q-url-error"
