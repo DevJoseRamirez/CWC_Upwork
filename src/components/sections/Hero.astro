@@ -123,7 +123,7 @@ const logos = Array.from({ length: 5 }, () => "Logo");
   }
   .hero__title {
     max-width: 900px;
-    font-size: 38px;
+    font-size: 32px;
     line-height: 1.06;
     letter-spacing: -0.035em;
     font-weight: 900;
@@ -152,7 +152,12 @@ const logos = Array.from({ length: 5 }, () => "Logo");
     align-items: center;
     justify-content: center;
     gap: 12px;
-    text-align: left;
+    text-align: center; /* phones: avatars, stars and text all centred */
+  }
+  @media (min-width: 861px) {
+    .hero__trust {
+      text-align: left;
+    }
   }
   .hero__avatars {
     display: flex;
