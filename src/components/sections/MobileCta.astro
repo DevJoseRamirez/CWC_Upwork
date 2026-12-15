@@ -1,5 +1,5 @@
 ---
-// Phones only: a "Book a call" bar pinned to the bottom of the screen.
+// Phones only: a "Book a call" bar at the end of the page (sits in the flow, does not float).
 import Button from "../ui/Button.astro";
 ---
 
@@ -11,12 +11,9 @@ import Button from "../ui/Button.astro";
 
 <style>
   .mcta {
-    position: sticky;
-    bottom: 0;
-    z-index: 40;
     display: flex;
     padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
-    background: rgba(14, 16, 19, 0.94);
+    background: var(--footer-bg);
     border-top: 1px solid var(--dark-border);
   }
   @media (min-width: 861px) {

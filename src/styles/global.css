@@ -59,7 +59,8 @@
   --container: 1200px;
   --gutter: 20px;
   --section-pad: 72px;
-  --header-h: 64px;
+  --header-h: 56px; /* floating pill header */
+  --header-gap: 12px; /* space above the pill */
 
   --font-sans:
     "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Arial,
@@ -123,7 +124,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 12px);
+  scroll-padding-top: calc(var(--header-h) + var(--header-gap) + 12px);
   background: var(--dark-bg);
 }
 

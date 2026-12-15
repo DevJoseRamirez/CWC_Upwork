@@ -21,10 +21,7 @@ const logos = Array.from({ length: 5 }, () => "Logo");
       We’ll add <span class="hl">$100,000 in email revenue</span> to your store
       in 60 days, or you get every dollar back
     </h1>
-    <p class="hero__sub">
-      One flat fee. No retainer, no contract. Measured in your own Klaviyo,
-      against your own baseline.
-    </p>
+    <p class="hero__sub">One flat fee. No retainer, no contract.</p>
 
     <div class="hero__trust">
       <div class="hero__avatars">
@@ -102,7 +99,8 @@ const logos = Array.from({ length: 5 }, () => "Logo");
   .hero {
     position: relative;
     overflow: hidden;
-    padding: 48px 0 64px;
+    /* top padding includes the floating header */
+    padding: calc(48px + var(--header-h) + var(--header-gap)) 0 64px;
     background: radial-gradient(
       60% 40% at 50% 12%,
       var(--glow-1) 0%,
@@ -111,7 +109,7 @@ const logos = Array.from({ length: 5 }, () => "Logo");
   }
   @media (min-width: 861px) {
     .hero {
-      padding: 88px 0 96px;
+      padding: calc(88px + var(--header-h) + var(--header-gap)) 0 96px;
     }
   }
   .hero__intro {
