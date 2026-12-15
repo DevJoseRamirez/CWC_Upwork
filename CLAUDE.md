@@ -34,17 +34,17 @@ src/assets/               images (use <ImageSlot src={import}> → astro:assets 
 
 ## Design tokens (see `global.css`)
 
-| Role               | Value                                                                     |
-| ------------------ | ------------------------------------------------------------------------- |
-| Dark bg / surface  | `#0E1013` / `#14171B`, border `#23272E`, footer `#0A0C0E`                 |
-| Light bg / surface | `#F4F2EE` / `#FFFFFF`, border `#DDD9D2`                                   |
-| Text on dark       | ink `#F5F5F2`, body `#C9D0D5`, muted `#7A838B` / `#9AA3AB`                |
-| Text on light      | ink `#14181D`, body `#4A5568`, muted `#5E666E` (AA)                       |
-| Accent on dark     | buttons `#E0321F`, headline highlight `#FF4A33`, eyebrows/links `#FF6B57` |
-| Accent on light    | `#C62D1E`                                                                 |
-| Red glow           | radial-gradient `#3A0F0B` / `#2A0D0A` → `#0E1013`                         |
-| Radius             | cards 18–24px, buttons 999px                                              |
-| Container          | max 1200px, 32px side padding (20px mobile)                               |
+| Role               | Value                                                                                                 |
+| ------------------ | ----------------------------------------------------------------------------------------------------- |
+| Dark bg / surface  | `#0E1013` / `#14171B`, border `#23272E`, footer `#0A0C0E`                                             |
+| Light bg / surface | `#F4F2EE` / `#FFFFFF`, border `#DDD9D2`                                                               |
+| Text on dark       | ink `#F5F5F2`, body `#C9D0D5`, muted `#7A838B` / `#9AA3AB`                                            |
+| Text on light      | ink `#14181D`, body `#4A5568`, muted `#5E666E` (AA)                                                   |
+| Accent on dark     | buttons `#E0321F`, headline highlight `#E51A12` (deep red, large text only), eyebrows/links `#FF6B57` |
+| Accent on light    | `#C62D1E`                                                                                             |
+| Red glow           | radial-gradient `#3A0F0B` / `#2A0D0A` → `#0E1013`                                                     |
+| Radius             | cards 18–24px, buttons 999px                                                                          |
+| Container          | max 1200px, 32px side padding (20px mobile)                                                           |
 
 Sections set a tone with `.tone-dark` / `.tone-light`; components read the semantic `--c-*` variables, so the
 same component works on both. Mockup-only greys that fail WCAG AA (e.g. `#5E666E` on dark, `#7A838B` on light)

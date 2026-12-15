@@ -36,7 +36,7 @@
 
   /* Accent */
   --accent-btn: #e0321f; /* buttons on dark */
-  --accent-hl: #ff4a33; /* headline highlight on dark */
+  --accent-hl: #e51a12; /* headline highlight on dark: deep red, same as the CTA (large text only, 4.07:1) */
   --accent-eyebrow: #ff6b57; /* eyebrows / links on dark */
   --accent-soft: #ff8a7a; /* hero pill, link hover */
   --accent-light: #c62d1e; /* everything accent on light */
