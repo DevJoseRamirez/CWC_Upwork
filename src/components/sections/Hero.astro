@@ -156,11 +156,12 @@ const logos = Array.from({ length: 5 }, () => "Logo");
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 6px 12px; /* phones: tight row gap when the avatars wrap above the text */
     text-align: center; /* phones: avatars, stars and text all centred */
   }
   @media (min-width: 861px) {
     .hero__trust {
+      gap: 12px;
       text-align: left;
     }
   }
