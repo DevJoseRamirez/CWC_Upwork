@@ -1,32 +1,46 @@
 ---
 import Base from "../layouts/Base.astro";
-import Button from "../components/ui/Button.astro";
-import Card from "../components/ui/Card.astro";
-import SectionHeading from "../components/ui/SectionHeading.astro";
-import ImageSlot from "../components/ui/ImageSlot.astro";
-import EmbedSlot from "../components/ui/EmbedSlot.astro";
-import StatCard from "../components/ui/StatCard.astro";
-import CheckItem from "../components/ui/CheckItem.astro";
-import FaqItem from "../components/ui/FaqItem.astro";
+import Header from "../components/sections/Header.astro";
+import Hero from "../components/sections/Hero.astro";
+import Problem from "../components/sections/Problem.astro";
+import ForYou from "../components/sections/ForYou.astro";
+import Calculator from "../components/sections/Calculator.astro";
+import HowItWorks from "../components/sections/HowItWorks.astro";
+import FreeResource from "../components/sections/FreeResource.astro";
+import Comparison from "../components/sections/Comparison.astro";
+import WhatYouGet from "../components/sections/WhatYouGet.astro";
+import Results from "../components/sections/Results.astro";
+import Statement from "../components/sections/Statement.astro";
+import Founder from "../components/sections/Founder.astro";
+import Timeline from "../components/sections/Timeline.astro";
+import Faq from "../components/sections/Faq.astro";
+import Book from "../components/sections/Book.astro";
+import Footer from "../components/sections/Footer.astro";
+
+// TODO: replace with the final title/description from content.md when it exists.
+const title =
+  "The 60-Day Email Engine: $100,000 in added email revenue | Convert With Clarity";
+const description =
+  "We’ll add $100,000 in email revenue to your Shopify store in 60 days, or you get every dollar back. One flat fee. No retainer, no contract. Measured in your own Klaviyo.";
 ---
 
-<Base title="Components" description="Component check">
-  <main id="main" class="section tone-dark">
-    <div class="container">
-      <SectionHeading eyebrow="Eyebrow">
-        Heading <span class="hl">highlight</span>
-      </SectionHeading>
-      <Button href="#">Primary</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Card>
-        <StatCard value="+132%" label="Label" count />
-      </Card>
-      <ImageSlot label="Logo" height="44px" />
-      <EmbedSlot label="VSL video" aspect="16 / 9" />
-      <ul>
-        <CheckItem>Item</CheckItem>
-      </ul>
-      <FaqItem question="Q?">A</FaqItem>
-    </div>
+<Base title={title} description={description}>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Problem />
+    <ForYou />
+    <Calculator />
+    <HowItWorks />
+    <FreeResource />
+    <Comparison />
+    <WhatYouGet />
+    <Results />
+    <Statement />
+    <Founder />
+    <Timeline />
+    <Faq />
+    <Book />
   </main>
+  <Footer />
 </Base>

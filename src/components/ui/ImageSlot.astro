@@ -18,6 +18,7 @@ interface Props {
   fit?: "cover" | "contain";
   variant?: "default" | "accent" | "paper";
   bordered?: boolean;
+  hideLabel?: boolean; // keep the label for screen readers only (tiny slots like avatars)
   textSize?: string;
   widths?: number[];
   sizes?: string;
@@ -36,6 +37,7 @@ const {
   fit = "cover",
   variant = "default",
   bordered = false,
+  hideLabel = false,
   textSize = "15px",
   widths,
   sizes,
@@ -79,7 +81,9 @@ const style = [
       />
     )
   ) : (
-    <span class="slot__label">{label}</span>
+    <span class:list={["slot__label", hideLabel && "visually-hidden"]}>
+      {label}
+    </span>
   )}
 </div>
 

@@ -1,0 +1,82 @@
+---
+import Button from "../ui/Button.astro";
+import Eyebrow from "../ui/Eyebrow.astro";
+import ImageSlot from "../ui/ImageSlot.astro";
+import StatCard from "../ui/StatCard.astro";
+
+const stats = [
+  { value: "77", label: "Upwork jobs" },
+  { value: "100%", label: "Job Success" },
+  { value: "$70K+", label: "Earned" },
+];
+---
+
+<section id="about" class="section tone-light" aria-labelledby="founder-title">
+  <div class="container grid grid-2 founder">
+    <ImageSlot
+      label="Founder photo"
+      aspect="1 / 1"
+      radius="24px"
+      class="reveal"
+    />
+    <div class="reveal">
+      <Eyebrow>Who we are</Eyebrow>
+      <h2 class="h2" id="founder-title">
+        Built by Jose Ramirez
+      </h2>
+      <div class="founder__copy">
+        <p>
+          [Founder story: a few lines on who you are and why you started Convert
+          With Clarity.]
+        </p>
+        <p>
+          Klaviyo and Shopify specialists, with development and CRO in-house to
+          support your revenue number.
+        </p>
+      </div>
+      <div class="grid grid-3 founder__stats">
+        {stats.map((s) => (
+          <StatCard value={s.value} label={s.label} size="sm" />
+        ))}
+      </div>
+      <div class="founder__links">
+        <Button href="#book" tone="light" size="sm">
+          Book a call
+        </Button>
+        <Button href="#" variant="secondary" tone="light" size="sm">
+          LinkedIn
+        </Button>
+        <Button href="#" variant="secondary" tone="light" size="sm">
+          Upwork profile
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .founder {
+    --gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 861px) {
+    .founder {
+      --gap: 64px;
+    }
+  }
+  .founder__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .founder__stats {
+    --gap: 12px;
+    margin: 28px 0;
+  }
+  .founder__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>

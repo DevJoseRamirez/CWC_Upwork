@@ -1,0 +1,158 @@
+---
+import ImageSlot from "../ui/ImageSlot.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+const categories = [
+  {
+    title: "Strategy and baseline",
+    icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    items: [
+      "Flow audit of your account",
+      "60-day baseline documented with you",
+      "Cohorts by purchase, frequency, product and margin",
+    ],
+  },
+  {
+    title: "Flow rebuild",
+    icon: '<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+    items: [
+      "Welcome, browse, cart and checkout",
+      "Post-purchase, replenishment and win-back",
+      "Back-in-stock",
+    ],
+  },
+  {
+    title: "Campaigns and deliverability",
+    icon: '<path d="M3 11 21 3l-8 18-2-8-8-2z"/>',
+    items: [
+      "60-day calendar planned around buyers",
+      "Copy and design, built inside Klaviyo",
+      "Authentication, list hygiene, engaged-first sending",
+    ],
+  },
+  {
+    title: "Reporting",
+    icon: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    items: [
+      "Weekly Loom against your baseline",
+      "List growth, first-time and repeat buyer rates",
+      "Day-60 measurement in your Klaviyo",
+    ],
+  },
+];
+---
+
+<section id="get" class="section tone-dark" aria-labelledby="get-title">
+  <div class="container">
+    <SectionHeading
+      eyebrow="What you get"
+      align="center"
+      id="get-title"
+      maxWidth="760px"
+      class="reveal"
+    >
+      Everything it takes to hit the number
+    </SectionHeading>
+
+    <div class="cats" data-reveal-group>
+      {categories.map((c) => (
+        <div class="cat reveal">
+          <div class="cat__head">
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+              set:html={c.icon}
+            />
+            <h3>{c.title}</h3>
+          </div>
+          <ul class="cat__items">
+            {c.items.map((it) => (
+              <li>
+                <span aria-hidden="true">→ </span>
+                {it}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <p class="emails-title">Emails we’ve built</p>
+    <div class="grid grid-4" data-reveal-group>
+      {[0, 1, 2, 3].map(() => (
+        <ImageSlot
+          label="Email design"
+          aspect="3 / 5"
+          radius="16px"
+          bordered
+          class="reveal"
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 1000px;
+    margin: 44px auto 0;
+  }
+  .cat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--dark-border);
+    border-left: 3px solid var(--accent-btn);
+    border-radius: var(--radius-md);
+    background: var(--dark-surface);
+  }
+  @media (min-width: 861px) {
+    .cat {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    }
+  }
+  .cat__head {
+    padding: 24px;
+    background: linear-gradient(120deg, #22100d, var(--dark-surface));
+    color: var(--accent-eyebrow);
+  }
+  .cat__head h3 {
+    margin-top: 14px;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .cat__items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 24px;
+    list-style: none;
+    font-size: 15px;
+    border-top: 1px solid var(--dark-border);
+  }
+  @media (min-width: 861px) {
+    .cat__head,
+    .cat__items {
+      padding: 28px;
+    }
+    .cat__items {
+      border-top: 0;
+      border-left: 1px solid var(--dark-border);
+    }
+  }
+  .emails-title {
+    margin: 72px 0 20px;
+    color: var(--accent-eyebrow);
+    font-size: 13px;
+    font-weight: 600;
+  }
+</style>

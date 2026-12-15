@@ -1,0 +1,189 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer tone-dark">
+  <div class="container">
+    <div class="grid grid-4 footer__grid">
+      <div>
+        <p class="footer__brand">Convert With Clarity</p>
+        <p class="footer__muted">
+          Email revenue for Shopify stores on Klaviyo.
+        </p>
+      </div>
+      <nav aria-labelledby="footer-offer">
+        <p class="footer__heading" id="footer-offer">
+          Offer
+        </p>
+        <ul class="footer__links">
+          <li>
+            <a href="#how">How it works</a>
+          </li>
+          <li>
+            <a href="#results">Results</a>
+          </li>
+          <li>
+            <a href="#faq">FAQ</a>
+          </li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-connect">
+        <p class="footer__heading" id="footer-connect">
+          Connect
+        </p>
+        <ul class="footer__links">
+          <li>
+            <a href="#">LinkedIn</a>
+          </li>
+          <li>
+            <a href="#">Upwork</a>
+          </li>
+          <li class="footer__muted footer__plain">[Contact email]</li>
+        </ul>
+      </nav>
+      <form
+        class="footer__form"
+        data-lead-form="footer-checklist"
+        data-success="Sent. Check your inbox."
+      >
+        <label class="footer__heading" for="footer-email">
+          Get the free checklist
+        </label>
+        <div class="footer__row">
+          <input
+            id="footer-email"
+            name="email"
+            type="email"
+            class="input footer__input"
+            autocomplete="email"
+            placeholder="you@yourstore.com"
+            required
+            data-name="Email address"
+            aria-describedby="footer-email-error"
+          />
+          <button
+            type="submit"
+            class="footer__submit"
+            aria-label="Get the free checklist"
+          >
+            →
+          </button>
+        </div>
+        <p class="field-error" id="footer-email-error" aria-live="polite"></p>
+        <p class="form-status" data-form-status role="status"></p>
+      </form>
+    </div>
+    <div class="footer__bottom">
+      <p>© {year} Convert With Clarity</p>
+      <ul class="footer__legal">
+        <li>
+          <a href="#">Terms</a>
+        </li>
+        <li>
+          <a href="#">Privacy</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: 64px 0 32px;
+    background: var(--footer-bg);
+    border-top: 1px solid var(--dark-line);
+  }
+  .footer__grid {
+    --gap: 32px;
+  }
+  .footer__brand {
+    margin-bottom: 10px;
+    color: var(--ink-dark);
+    font-weight: 800;
+  }
+  .footer__muted {
+    color: var(--muted-dark);
+    font-size: 14px;
+  }
+  .footer__heading {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ink-dark);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .footer__links,
+  .footer__legal {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+  .footer__links a,
+  .footer__legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted-dark);
+    text-decoration: none;
+  }
+  .footer__links a:hover,
+  .footer__legal a:hover {
+    color: var(--ink-dark);
+  }
+  .footer__plain {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .footer__form .footer__heading {
+    margin-bottom: 10px;
+  }
+  .footer__row {
+    display: flex;
+    gap: 8px;
+  }
+  .footer__input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+  .footer__submit {
+    min-width: 48px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent-btn);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .footer__submit:hover {
+    background: var(--accent-light);
+  }
+  .footer__form .field-error,
+  .footer__form .form-status {
+    margin-top: 8px;
+  }
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--dark-line);
+    color: var(--muted-dark);
+    font-size: 13px;
+  }
+  .footer__legal {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+  }
+</style>

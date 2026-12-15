@@ -1,0 +1,55 @@
+---
+import FaqItem from "../ui/FaqItem.astro";
+
+const faqs = [
+  {
+    q: "What counts as added revenue?",
+    a: "Klaviyo email-attributed Placed Order revenue in the 60 days after kickoff, minus your documented 60-day baseline. Flows and campaigns count; SMS doesn’t.",
+  },
+  {
+    q: "I’ve been burned by an agency before. Why is this different?",
+    a: "You’re measured on revenue in your own Klaviyo, not opens or sends.",
+  },
+  {
+    q: "Who writes the copy?",
+    a: "We do, all of it. You approve every draft.",
+  },
+  {
+    q: "What if my email platform isn’t Klaviyo?",
+    a: "Any platform with revenue attribution works.",
+  },
+  {
+    q: "Won’t more email annoy my list?",
+    a: "Fewer emails to people who weren’t going to buy, and the right email to people who are.",
+  },
+  {
+    q: "How much of my time does it take?",
+    a: "A few hours during onboarding, then approvals within 48 hours.",
+  },
+  {
+    q: "What happens at day 60?",
+    a: "We measure against your baseline. Miss the number and you get every dollar back.",
+  },
+  {
+    q: "What about the holiday season?",
+    a: "The baseline is adjusted to the same period last year, or the program is re-dated.",
+  },
+];
+---
+
+<section id="faq" class="section tone-light" aria-labelledby="faq-title">
+  <div class="container split">
+    <div>
+      <h2 class="h2 sticky-desktop reveal" id="faq-title">
+        Every answer, upfront
+      </h2>
+    </div>
+    <div class="reveal">
+      {faqs.map((f, i) => (
+        <FaqItem question={f.q} open={i === 0}>
+          <p>{f.a}</p>
+        </FaqItem>
+      ))}
+    </div>
+  </div>
+</section>

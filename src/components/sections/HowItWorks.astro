@@ -1,0 +1,157 @@
+---
+import Eyebrow from "../ui/Eyebrow.astro";
+
+const steps = [
+  {
+    title: "Your data",
+    text: "Klaviyo list plus Shopify order history, with your 60-day baseline documented.",
+  },
+  {
+    title: "Cohorts",
+    text: "First-time, one-time, repeat and VIP buyers, by product and margin.",
+  },
+  {
+    title: "Flows and campaigns",
+    text: "Rebuilt flows fire on what each customer did; campaigns go to engaged cohorts first.",
+  },
+  {
+    title: "Added revenue",
+    text: "Reported every week against your baseline.",
+  },
+];
+
+const messages = [
+  { cohort: "First-time", text: "Your second order, picked for you" },
+  { cohort: "Repeat", text: "New in: the one you haven’t tried yet" },
+  { cohort: "VIP", text: "Early access, before anyone else", accent: true },
+  { cohort: "Lapsed", text: "Running low? Your usual is ready" },
+];
+---
+
+<section id="how" class="tone-dark how" aria-labelledby="how-title">
+  <div class="container split">
+    <div class="reveal">
+      <Eyebrow>How it works</Eyebrow>
+      <h2 class="h2 how__title" id="how-title">
+        How Cohort-Triggered Email works
+      </h2>
+      <ol class="how__steps">
+        {steps.map((s, i) => (
+          <li>
+            <p class="how__step">STEP {i + 1}</p>
+            <h3>{s.title}</h3>
+            <p class="how__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="how__demo reveal">
+      <p class="how__demo-title">Same list, different message</p>
+      <ul class="how__messages">
+        {messages.map((m) => (
+          <li>
+            <span class:list={["chip", m.accent && "chip--accent"]}>
+              {m.cohort}
+            </span>
+            <p>{m.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="how__note">
+        A lapsed buyer hears from you right when they’d normally reorder.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how {
+    padding: var(--section-pad) 0 56px;
+  }
+  .how__title {
+    margin-bottom: 32px;
+  }
+  .how__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .how__steps li {
+    padding: 22px 0;
+    border-top: 1px solid var(--dark-line);
+  }
+  .how__steps li:last-child {
+    border-bottom: 1px solid var(--dark-line);
+  }
+  .how__step {
+    color: var(--accent-eyebrow);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .how__steps h3 {
+    margin: 4px 0 6px;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  .how__text {
+    font-size: 15px;
+  }
+
+  .how__demo {
+    padding: 22px;
+    border: 1px solid var(--dark-border);
+    border-radius: var(--radius-xl);
+    background: var(--dark-surface);
+    box-shadow: var(--glow-shadow-soft);
+  }
+  @media (min-width: 861px) {
+    .how__demo {
+      padding: 28px;
+    }
+  }
+  .how__demo-title {
+    margin-bottom: 18px;
+    color: var(--muted-dark-2);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .how__messages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .how__messages li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--dark-surface-2);
+  }
+  .how__messages p {
+    color: var(--ink-dark);
+    font-weight: 600;
+  }
+  .chip {
+    flex: none;
+    padding: 6px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--ink-dark);
+    color: var(--ink-light);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .chip--accent {
+    background: var(--accent-btn);
+    color: #fff;
+  }
+  .how__note {
+    margin-top: 20px;
+    color: var(--muted-dark);
+    font-size: 14px;
+  }
+</style>

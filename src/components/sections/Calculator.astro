@@ -1,0 +1,350 @@
+---
+import Eyebrow from "../ui/Eyebrow.astro";
+import { calculate, describe, fmtMoney, presets } from "../../lib/calculator";
+
+// Default state is rendered at build time so the numbers are right without JS.
+const initial = presets[0];
+const r = calculate(initial.revenue, initial.share);
+const d = describe(r);
+---
+
+<section class="section tone-light calc-section" aria-labelledby="calc-title">
+  <div class="container">
+    <div class="calc-head reveal">
+      <Eyebrow align="center">Your number</Eyebrow>
+      <h2 class="h2" id="calc-title">
+        What closing the gap is worth in 60 days
+      </h2>
+      <p class="calc-formula">
+        (30% − your email share) × monthly store revenue × 2 months
+      </p>
+    </div>
+
+    <div class="calc reveal" data-calculator>
+      <div class="calc__inputs">
+        <div class="field">
+          <label class="label calc__label" for="calc-rev">
+            Monthly store revenue
+          </label>
+          <input
+            id="calc-rev"
+            class="input calc__input"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            value="$500,000"
+            aria-describedby="calc-rev-error"
+            data-calc-revenue
+          />
+          <p class="field-error" id="calc-rev-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label class="label calc__label" for="calc-share">
+            Email share of revenue today
+          </label>
+          <input
+            id="calc-share"
+            class="input calc__input"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            value="20%"
+            aria-describedby="calc-share-error"
+            data-calc-share
+          />
+          <p class="field-error" id="calc-share-error" aria-live="polite"></p>
+        </div>
+        <div class="calc__presets" role="group" aria-label="Example stores">
+          {presets.map((p, i) => (
+            <button
+              type="button"
+              class="preset"
+              data-preset-revenue={p.revenue}
+              data-preset-share={p.share}
+              aria-pressed={i === 0 ? "true" : "false"}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="calc__result" aria-live="polite" aria-atomic="true">
+        <p class="calc__result-label">Added revenue in 60 days</p>
+        <p class="calc__total" data-out-total>
+          {fmtMoney(r.added)}
+        </p>
+        <p class="calc__detail" data-out-detail>
+          {d.detail}
+        </p>
+        <div
+          class="calc__bar"
+          role="img"
+          aria-label="Email share today 20%, gap to 30% shown in red"
+          data-out-bar
+        >
+          <span
+            class="calc__bar-now"
+            style={`width:${r.barNow}%`}
+            data-out-bar-now
+          ></span>
+          <span
+            class="calc__bar-gap"
+            style={`width:${r.barGap}%`}
+            data-out-bar-gap
+          ></span>
+        </div>
+        <p class="calc__status" data-out-status-wrap>
+          <b
+            class:list={["calc__lead", `calc__lead--${r.status}`]}
+            data-out-lead
+          >
+            {d.lead}
+          </b>
+          <span data-out-status>{d.status}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    calculate,
+    describe,
+    fmtMoney,
+    fmtPercent,
+    parseMoney,
+    parsePercent,
+  } from "../../lib/calculator";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-calculator]")
+    .forEach((root) => {
+      const rev = root.querySelector<HTMLInputElement>("[data-calc-revenue]")!;
+      const share = root.querySelector<HTMLInputElement>("[data-calc-share]")!;
+      const revErr = root.querySelector<HTMLElement>("#calc-rev-error")!;
+      const shareErr = root.querySelector<HTMLElement>("#calc-share-error")!;
+      const presets = root.querySelectorAll<HTMLButtonElement>(
+        "[data-preset-revenue]",
+      );
+      const out = {
+        total: root.querySelector<HTMLElement>("[data-out-total]")!,
+        detail: root.querySelector<HTMLElement>("[data-out-detail]")!,
+        bar: root.querySelector<HTMLElement>("[data-out-bar]")!,
+        now: root.querySelector<HTMLElement>("[data-out-bar-now]")!,
+        gap: root.querySelector<HTMLElement>("[data-out-bar-gap]")!,
+        lead: root.querySelector<HTMLElement>("[data-out-lead]")!,
+        status: root.querySelector<HTMLElement>("[data-out-status]")!,
+      };
+
+      const revenueError = (raw: string, n: number) =>
+        raw.trim() === ""
+          ? "Enter your monthly store revenue."
+          : !Number.isFinite(n) || n <= 0
+            ? "Enter an amount, e.g. $250,000 or 250K."
+            : "";
+      const shareError = (raw: string, n: number) =>
+        raw.trim() === ""
+          ? "Enter your email share of revenue."
+          : !Number.isFinite(n) || n < 0 || n > 100
+            ? "Enter a percentage between 0 and 100."
+            : "";
+
+      function render(showErrors: boolean) {
+        const r$ = parseMoney(rev.value);
+        const s$ = parsePercent(share.value);
+        const re = revenueError(rev.value, r$);
+        const se = shareError(share.value, s$);
+        if (showErrors) {
+          revErr.textContent = re;
+          shareErr.textContent = se;
+          rev.setAttribute("aria-invalid", re ? "true" : "false");
+          share.setAttribute("aria-invalid", se ? "true" : "false");
+        }
+
+        const r = calculate(r$, s$);
+        const d = describe(r);
+        out.total.textContent = r.status === "empty" ? "—" : fmtMoney(r.added);
+        out.detail.textContent = d.detail;
+        out.now.style.width = `${r.barNow}%`;
+        out.gap.style.width = `${r.barGap}%`;
+        out.bar.setAttribute(
+          "aria-label",
+          r.status === "empty"
+            ? "No result yet"
+            : `Email share today ${fmtPercent(r.share * 100)}, gap to 30% ${fmtPercent(r.barGap)}`,
+        );
+        out.lead.textContent = d.lead;
+        out.lead.className = `calc__lead calc__lead--${r.status}`;
+        out.status.textContent = d.status;
+
+        presets.forEach((b) => {
+          const match =
+            +b.dataset.presetRevenue! === r$ && +b.dataset.presetShare! === s$;
+          b.setAttribute("aria-pressed", match ? "true" : "false");
+        });
+      }
+
+      rev.addEventListener("input", () =>
+        render(rev.getAttribute("aria-invalid") === "true"),
+      );
+      share.addEventListener("input", () =>
+        render(share.getAttribute("aria-invalid") === "true"),
+      );
+      // Tidy the formatting when the field is left: "500k" → "$500,000", "20" → "20%"
+      rev.addEventListener("blur", () => {
+        const n = parseMoney(rev.value);
+        if (Number.isFinite(n) && n > 0) rev.value = fmtMoney(n);
+        render(true);
+      });
+      share.addEventListener("blur", () => {
+        const n = parsePercent(share.value);
+        if (Number.isFinite(n) && n >= 0 && n <= 100)
+          share.value = fmtPercent(n);
+        render(true);
+      });
+
+      presets.forEach((b) =>
+        b.addEventListener("click", () => {
+          rev.value = fmtMoney(+b.dataset.presetRevenue!);
+          share.value = fmtPercent(+b.dataset.presetShare!);
+          render(true);
+        }),
+      );
+
+      render(false);
+    });
+</script>
+
+<style>
+  .calc-head {
+    max-width: 760px;
+    margin: 0 auto 44px;
+    text-align: center;
+  }
+  .calc-formula {
+    margin-top: 12px;
+    color: var(--ink-light);
+    font-weight: 600;
+  }
+
+  .calc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 22px;
+    border-radius: var(--radius-xl);
+    background: var(--light-surface);
+    box-shadow: var(--card-shadow);
+  }
+  @media (min-width: 861px) {
+    .calc {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px;
+      padding: 40px;
+    }
+  }
+  .calc__inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .calc__label {
+    font-size: 14px;
+  }
+  .calc__input {
+    min-height: 54px;
+    font-size: 18px;
+  }
+  .calc__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .preset {
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--light-border);
+    border-radius: var(--radius-pill);
+    background: var(--light-surface);
+    color: var(--ink-light);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .preset:hover {
+    border-color: var(--muted-light);
+  }
+  .preset[aria-pressed="true"] {
+    border-color: var(--ink-light);
+    background: var(--ink-light);
+    color: var(--ink-dark);
+  }
+
+  .calc__result {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    border-radius: var(--radius-md);
+    background: var(--ink-light);
+    color: var(--body-dark);
+  }
+  @media (min-width: 861px) {
+    .calc__result {
+      padding: 28px;
+    }
+  }
+  .calc__result-label {
+    color: var(--muted-dark-2);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .calc__total {
+    color: var(--ink-dark);
+    font-size: 46px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 861px) {
+    .calc__total {
+      font-size: 60px;
+    }
+  }
+  .calc__detail,
+  .calc__status {
+    font-size: 14px;
+  }
+  .calc__bar {
+    display: flex;
+    height: 32px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--dark-input-border);
+  }
+  .calc__bar-now {
+    background: var(--ink-dark);
+    transition: width 0.3s ease;
+  }
+  .calc__bar-gap {
+    background: var(--accent-btn);
+    transition: width 0.3s ease;
+  }
+  .calc__lead {
+    margin-right: 4px;
+    color: var(--ink-dark);
+  }
+  .calc__lead--proven {
+    color: var(--success);
+  }
+  .calc__lead--stretch,
+  .calc__lead--zero {
+    color: var(--accent-eyebrow);
+  }
+  .calc__lead:empty {
+    display: none;
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+import Button from "../ui/Button.astro";
+import ImageSlot from "../ui/ImageSlot.astro";
+---
+
+<section class="tone-dark resource-section" aria-labelledby="resource-title">
+  <div class="container">
+    <div class="resource reveal">
+      <ImageSlot
+        label="Cover"
+        variant="accent"
+        width="120px"
+        height="150px"
+        radius="12px"
+        textSize="12px"
+      />
+      <div class="resource__copy">
+        <h2 id="resource-title">
+          [Free resource title]: find your email revenue gap in 10 minutes
+        </h2>
+        <p>Not ready to book? Get the checklist we use on every audit.</p>
+      </div>
+      <form
+        class="resource__form"
+        data-lead-form="checklist"
+        data-success="Sent. Check your inbox."
+      >
+        <div class="field resource__field">
+          <label for="lead" class="visually-hidden">
+            Email address
+          </label>
+          <input
+            id="lead"
+            name="email"
+            type="email"
+            class="input resource__input"
+            autocomplete="email"
+            placeholder="you@yourstore.com"
+            required
+            data-name="Email address"
+            aria-describedby="lead-error"
+          />
+          <p class="field-error" id="lead-error" aria-live="polite"></p>
+        </div>
+        <Button type="submit">Send it to me</Button>
+        <p
+          class="form-status resource__status"
+          data-form-status
+          role="status"
+        ></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .resource-section {
+    padding-bottom: var(--section-pad);
+  }
+  .resource {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+    padding: 28px;
+    border: 1px solid var(--dark-red-border);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(120deg, #1a0e0c, var(--dark-surface));
+  }
+  @media (min-width: 861px) {
+    .resource {
+      padding: 40px;
+    }
+  }
+  .resource__copy {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+  .resource__copy h2 {
+    margin-bottom: 8px;
+    font-size: 24px;
+    line-height: 1.15;
+    font-weight: 800;
+  }
+  @media (min-width: 861px) {
+    .resource__copy h2 {
+      font-size: 28px;
+    }
+  }
+  .resource__copy p {
+    font-size: 15px;
+  }
+  .resource__form {
+    display: flex;
+    flex: 1 1 320px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .resource__field {
+    flex: 1 1 200px;
+  }
+  .resource__input {
+    border-radius: var(--radius-pill);
+    padding-inline: 18px;
+  }
+  .resource__form :global(.btn) {
+    min-height: 48px;
+  }
+  .resource__status {
+    flex-basis: 100%;
+  }
+</style>
