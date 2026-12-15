@@ -60,7 +60,7 @@
   --gutter: 20px;
   --section-pad: 72px;
   --header-h: 56px; /* floating pill header */
-  --header-gap: 12px; /* space above the pill */
+  --header-gap: 16px; /* space above the pill */
 
   --font-sans:
     "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Arial,
