@@ -33,7 +33,7 @@ function initReveal() {
 }
 
 function animateCount(el: HTMLElement) {
-  const final = el.textContent ?? "";
+  const final = el.dataset.countFinal ?? el.textContent ?? "";
   // Every number in the string, e.g. "17.7→26.7%" → [17.7, 26.7]
   const parts = final.split(/(\d[\d,]*(?:\.\d+)?)/);
   const nums = parts.map((p, i) =>
@@ -73,6 +73,14 @@ function animateCount(el: HTMLElement) {
 function initCountUp() {
   const els = document.querySelectorAll<HTMLElement>("[data-count]");
   if (reduce || !("IntersectionObserver" in window)) return;
+  // Start from zero (same format) so the final value never flashes before counting.
+  els.forEach((el) => {
+    el.dataset.countFinal = el.textContent ?? "";
+    el.textContent = el.dataset.countFinal.replace(
+      /\d[\d,]*(?:\.(\d+))?/g,
+      (_m, dec?: string) => (dec ? (0).toFixed(dec.length) : "0"),
+    );
+  });
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -81,7 +89,7 @@ function initCountUp() {
         io.unobserve(entry.target);
       }
     },
-    { threshold: 0.6 },
+    { threshold: 0.4 },
   );
   els.forEach((el) => io.observe(el));
 }
