@@ -105,7 +105,7 @@ const logos = Array.from({ length: 5 }, () => "Logo");
     padding: calc(28px + var(--header-h) + var(--header-gap)) 0 64px;
     background: radial-gradient(
       60% 40% at 50% 12%,
-      var(--glow-1) 0%,
+      color-mix(in srgb, var(--glow-1) 50%, var(--dark-bg)) 0%,
       var(--dark-bg) 70%
     );
   }
@@ -141,12 +141,12 @@ const logos = Array.from({ length: 5 }, () => "Logo");
     background:
       radial-gradient(
         closest-side at 35% 45%,
-        rgb(229 26 18 / 0.07),
+        rgb(229 26 18 / 0.03),
         transparent
       ),
       radial-gradient(
         closest-side at 68% 55%,
-        rgb(255 107 87 / 0.04),
+        rgb(255 107 87 / 0.015),
         transparent
       );
     filter: blur(40px);
