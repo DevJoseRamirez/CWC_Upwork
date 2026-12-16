@@ -21,6 +21,9 @@ export const IMAGES: Record<string, string> = {
   // Estates Liquor: homepage before and after (4:3)
   estatesHomeBefore: "",
   estatesHomeAfter: "",
+  // Estates Liquor: cart and post-purchase offer (4:3)
+  estatesCart: "",
+  estatesPostPurchase: "",
   // Estates Liquor: three emails (3:4, cropped from the top)
   estatesEmail1: "",
   estatesEmail2: "",
@@ -28,4 +31,9 @@ export const IMAGES: Record<string, string> = {
   // Simply Revival: checkout before and after (4:3)
   simplyCheckoutBefore: "",
   simplyCheckoutAfter: "",
+  // Simply Revival: four Shopify report charts (1417×832), shown under the results table
+  simplySalesApr: "",
+  simplySalesMay: "",
+  simplyConvJan: "",
+  simplyConvJun: "",
 };
