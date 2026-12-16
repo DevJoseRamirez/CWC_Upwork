@@ -13,6 +13,14 @@ import { BRAND, REPLY_URL, UPWORK_URL, VIDEO_EMBED_URL, PHOTO } from "../config/
 <a href="#faq" style="color:#A7AFB6;text-decoration:none">FAQ</a>
 </nav>
 <a href={REPLY_URL} target="_blank" rel="noopener" class="btn b1 hbtn" style="font-size:14px;padding:11px 20px;white-space:nowrap">Message me</a>
+<details class="mnav"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+<div class="mpanel" onclick="if(event.target.closest('a'))this.parentNode.open=false">
+<a href="#results">Case studies</a>
+<a href="#work">Work</a>
+<a href="#reviews">Reviews</a>
+<a href="#faq">FAQ</a>
+<a href={REPLY_URL} target="_blank" rel="noopener" class="btn b1">Message me</a>
+</div></details>
 </div>
 </header>
 <section id="top" class="dark hero" style="background:radial-gradient(60% 46% at 50% 16%,#0C3312 0%,#0E1013 72%)">
@@ -25,7 +33,7 @@ import { BRAND, REPLY_URL, UPWORK_URL, VIDEO_EMBED_URL, PHOTO } from "../config/
 <p style="margin:0;font-size:17px;color:#F5F5F2">Send your store link. I’ll reply within 24 hours with what I’d fix first.</p>
 <dl class="facts"><div><dt>on Upwork</dt><dd>Top Rated</dd></div><div><dt>Job Success</dt><dd>100%</dd></div><div><dt>jobs on Upwork</dt><dd>77</dd></div><div><dt>average, 33 reviews</dt><dd>4.9</dd></div></dl>
 </div>
-<div class="wrap" style="margin-top:68px"><p style="margin:0 0 28px;text-align:center;font-size:15px;color:#A7AFB6">Brands I’ve worked with</p><div class="logos">
+<div class="wrap" style="margin-top:68px"><p style="margin:0 0 28px;text-align:center;font-size:15px;color:#A7AFB6">Brands I’ve worked with</p><div class="lmask"><div class="logos">
 <img src="/upwork/logo-ollie.png" alt="Ollie" style="display:block;width:auto;max-width:100%;height:30px">
 <img src="/upwork/logo-anvanda.png" alt="Anvanda" style="display:block;width:auto;max-width:100%;height:28px">
 <img src="/upwork/logo-simply-revival.png" alt="Simply Revival" style="display:block;width:auto;max-width:100%;height:28px">
@@ -35,7 +43,16 @@ import { BRAND, REPLY_URL, UPWORK_URL, VIDEO_EMBED_URL, PHOTO } from "../config/
 <img src="/upwork/logo-photostick.png" alt="ThePhotoStick" style="display:block;width:auto;max-width:100%;height:40px">
 <img src="/upwork/logo-supernaturals.png" alt="supernaturals" style="display:block;width:auto;max-width:100%;height:26px">
 <img src="/upwork/logo-mammoth-safes.png" alt="Mammoth Safes" style="display:block;width:auto;max-width:100%;height:32px">
-</div></div>
+<img class="dup" aria-hidden="true" src="/upwork/logo-ollie.png" alt="" style="display:block;width:auto;max-width:100%;height:30px">
+<img class="dup" aria-hidden="true" src="/upwork/logo-anvanda.png" alt="" style="display:block;width:auto;max-width:100%;height:28px">
+<img class="dup" aria-hidden="true" src="/upwork/logo-simply-revival.png" alt="" style="display:block;width:auto;max-width:100%;height:28px">
+<img class="dup" aria-hidden="true" src="/upwork/logo-brio.png" alt="" style="display:block;width:auto;max-width:100%;height:32px">
+<img class="dup" aria-hidden="true" src="/upwork/logo-estates-liquor.png" alt="" style="display:block;width:auto;max-width:100%;height:30px">
+<img class="dup" aria-hidden="true" src="/upwork/logo-iron-soldiers.png" alt="" style="display:block;width:auto;max-width:100%;height:28px">
+<img class="dup" aria-hidden="true" src="/upwork/logo-photostick.png" alt="" style="display:block;width:auto;max-width:100%;height:40px">
+<img class="dup" aria-hidden="true" src="/upwork/logo-supernaturals.png" alt="" style="display:block;width:auto;max-width:100%;height:26px">
+<img class="dup" aria-hidden="true" src="/upwork/logo-mammoth-safes.png" alt="" style="display:block;width:auto;max-width:100%;height:32px">
+</div></div></div>
 </section>
 <section id="results" class="sec light"><div class="wrap">
 <h2 class="h2" style="margin-bottom:14px">Case studies</h2>

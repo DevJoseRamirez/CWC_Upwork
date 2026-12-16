@@ -13,6 +13,14 @@ import { BRAND, REPLY_URL, UPWORK_URL } from "../config/upwork";
 <a href="/#faq" style="color:#A7AFB6;text-decoration:none">FAQ</a>
 </nav>
 <a href={REPLY_URL} target="_blank" rel="noopener" class="btn b1 hbtn" style="font-size:14px;padding:11px 20px;white-space:nowrap">Message me</a>
+<details class="mnav"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+<div class="mpanel" onclick="if(event.target.closest('a'))this.parentNode.open=false">
+<a href="/#results">Case studies</a>
+<a href="/#work">Work</a>
+<a href="/#reviews">Reviews</a>
+<a href="/#faq">FAQ</a>
+<a href={REPLY_URL} target="_blank" rel="noopener" class="btn b1">Message me</a>
+</div></details>
 </div>
 </header>
 <section id="top" class="dark chero" style="background:radial-gradient(60% 60% at 30% 0%,#0C3312 0%,#0E1013 72%)"><div class="wrap">
