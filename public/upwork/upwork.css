@@ -208,3 +208,7 @@ h3[style*="font-size:24px"],h3[style*="font-size:26px"]{font-size:22px!important
 .tl-js li.on .stepb{opacity:1}
 @media (max-width:860px){.steps{gap:32px}.steps li{gap:18px}.stepb{display:flex;flex-direction:column;padding-top:8px}.stepb .get{margin:0;align-self:stretch}}
 @media (prefers-reduced-motion:reduce){.tl-js li .dot,.tl-js li .stepb{transition:none}}
+/* Case study cards: visible border, and the same line between the screenshot and the text */
+.card{border:1px solid #D3CEC4}
+.cardb{border-top:1px solid #D3CEC4}
+.card:hover{border-color:#C2BCB1}.card:hover .cardb{border-top-color:#C2BCB1}
