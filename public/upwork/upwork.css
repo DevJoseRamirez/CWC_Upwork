@@ -175,12 +175,14 @@ h3[style*="font-size:18px"]{font-size:17px!important}
 h3[style*="font-size:21px"],.stepb h3{font-size:19px!important}
 h3[style*="font-size:24px"],h3[style*="font-size:26px"]{font-size:22px!important}
 }
-/* Homepage hero: green glow + perspective grid texture (decorative) */
-.hero-fx{position:relative;overflow:hidden;background:radial-gradient(75% 60% at 50% 42%,#0F3F16 0%,#0C2711 38%,#0E1013 78%)}
-.hero-fx::before,.hero-fx::after{content:"";position:absolute;pointer-events:none}
-.hero-fx::before{top:24px;left:50%;width:min(1400px,170vw);aspect-ratio:1;translate:-50% -8%;background:url(/upwork/hero-grid.avif) center/contain no-repeat;mix-blend-mode:screen;opacity:.3;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
-.hero-fx::after{top:22%;left:50%;width:min(1100px,160vw);aspect-ratio:1.5;translate:-50% 0;background:radial-gradient(closest-side at 40% 50%,rgba(20,168,0,.22),transparent),radial-gradient(closest-side at 62% 55%,rgba(69,214,74,.12),transparent);filter:blur(40px);animation:hero-drift 18s ease-in-out infinite alternate}
-.hero-fx>.wrap{position:relative;z-index:1}
+/* Perspective grid texture behind the homepage and case study heroes (decorative) */
+.grid-fx,.hero-fx{position:relative;overflow:hidden}
+.grid-fx::before,.hero-fx::before,.hero-fx::after{content:"";position:absolute;pointer-events:none}
+.grid-fx::before,.hero-fx::before{top:24px;left:50%;width:min(1400px,170vw);aspect-ratio:1;translate:-50% -8%;background:url(/upwork/hero-grid.avif) center/contain no-repeat;mix-blend-mode:screen;opacity:.3;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+.grid-fx>.wrap,.hero-fx>.wrap{position:relative;z-index:1}
+/* Homepage hero: soft green glow behind the content and video */
+.hero-fx{background:radial-gradient(75% 60% at 50% 42%,#0D2C12 0%,#0D1D10 40%,#0E1013 78%)}
+.hero-fx::after{top:22%;left:50%;width:min(1100px,160vw);aspect-ratio:1.5;translate:-50% 0;background:radial-gradient(closest-side at 40% 50%,rgba(20,168,0,.12),transparent),radial-gradient(closest-side at 62% 55%,rgba(69,214,74,.06),transparent);filter:blur(40px);animation:hero-drift 18s ease-in-out infinite alternate}
 @keyframes hero-drift{from{transform:translate(-6%,0) scale(1)}to{transform:translate(6%,4%) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.hero-fx::after{animation:none}}
 /* Phone hero: half the gaps between headline, intro, rating and video; spacing below the video unchanged */
