@@ -127,7 +127,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .proof{display:flex;align-items:center;gap:10px;text-align:left;width:auto !important;max-width:100%;align-self:center}
 .faces{display:block;width:120px;height:34px;flex:none}
 .proof-txt{display:flex;flex-direction:column;line-height:1.3}.stars{color:#45D64A;font-size:12px;letter-spacing:2px}.proof-txt span:last-child{font-size:13px;color:#9AA3AB;white-space:nowrap}
-@media (max-width:400px){.faces{width:92px;height:26px}.proof-txt{min-width:0}.proof-txt span:last-child{font-size:12px;white-space:normal}}
+@media (max-width:860px){.proof{flex-direction:column;gap:8px;text-align:center}.proof-txt{align-items:center;gap:2px}}
 header.hdr{position:sticky;top:0;z-index:20;padding:12px 16px 0;background:transparent}
 .hdr .wrap{height:60px;padding:0 8px 0 24px;background:rgba(20,23,27,.85);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 @media (max-width:860px){header.hdr{padding:10px 12px 0}.hdr .wrap{height:56px;padding:0 6px 0 18px}}
