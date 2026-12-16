@@ -150,18 +150,21 @@ header.hdr{padding:16px 20px 0;margin-bottom:-64px}
 }
 @media (max-width:600px){.h1{font-size:31px;line-height:1.05}.hero p[data-line]{font-size:16px!important;line-height:1.5}}
 @media (max-width:365px){header.hdr{padding:12px 12px 0;margin-bottom:-60px}.hdr .wrap{padding:0 4px 0 16px}.h1{font-size:28px}}
-.logos .dup{display:none!important}
+/* Brand logos: slow marquee at every width; still grid when motion is reduced */
 @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (max-width:860px){
-.lmask{overflow:hidden;margin:0 -20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
-.logos{display:flex;width:max-content;gap:0;align-items:center;animation:marq 32s linear infinite}
-.logos img{flex:none;max-width:none!important;margin-right:44px}.logos .dup{display:block!important}
-}
-@media (max-width:860px) and (prefers-reduced-motion:reduce){
+.lmask{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.logos{display:flex;width:max-content;gap:0;align-items:center;animation:marq 45s linear infinite}
+.logos img{flex:none;max-width:none!important;margin-right:72px}
+.logos .dup{display:block!important}
+.lmask:hover .logos{animation-play-state:paused}
+@media (max-width:860px){.lmask{margin:0 -20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}.logos{animation-duration:32s}.logos img{margin-right:44px}}
+@media (prefers-reduced-motion:reduce){
 .lmask{overflow:visible;margin:0;-webkit-mask-image:none;mask-image:none}
-.logos{display:grid;width:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px;animation:none}
-.logos img{margin-right:0;max-width:100%!important}.logos .dup{display:none!important}
+.logos{display:grid;width:auto;animation:none;grid-template-columns:repeat(10,minmax(0,1fr));gap:36px 32px}
+.logos img{margin-right:0;max-width:100%!important;grid-column:span 2}.logos img:nth-child(6){grid-column:2 / span 2}
+.logos .dup{display:none!important}
 }
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}.logos img,.logos img:nth-child(6){grid-column:auto}}
 /* Phone type scale, all pages: headline 31, section headings 28, body 16 */
 @media (max-width:600px){
 .page{font-size:16px!important}
