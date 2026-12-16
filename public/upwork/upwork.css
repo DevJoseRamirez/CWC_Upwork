@@ -44,12 +44,12 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .stephead{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:56px}.stephead .btn{flex:none}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
 .steps li{position:relative;display:flex;flex-direction:column;gap:20px}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:44px;right:-20px;top:21px;height:2px;background:#1F5A24}
+
 .dot{position:relative;z-index:1;flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#108A00;color:#FFFFFF;font-size:18px;font-weight:800}
 .stepb{display:flex;flex-direction:column;flex:1}
 .stepb h3{margin:0 0 8px;font-size:19px;line-height:1.3;color:#F5F5F2}.stepb p{margin:0 0 20px;font-size:16px;line-height:1.55}
 .stepb .get{margin:auto 0 0;padding:16px;border-radius:14px;background:#14171B;border:1px solid #23272E;color:#F5F5F2;min-height:116px}
-@media (max-width:1180px){.stepb .get{min-height:141px}}
+
 .get b{display:block;margin-bottom:4px;font-size:14px;color:#45D64A}
 .hero{padding:80px 0 72px}.chero{padding:48px 0 88px}
 .cardi{width:100%;aspect-ratio:16 / 10;overflow:hidden;background:#F8FAFC}
@@ -80,7 +80,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .msgg{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "p" "b";grid-template-rows:none;gap:28px}
 .stephead{flex-direction:column;align-items:stretch;gap:24px;margin-bottom:40px}
 .steps{grid-template-columns:minmax(0,1fr);gap:32px}.steps li{flex-direction:row;gap:18px}
-.steps li:not(:last-child)::after{left:21px;right:auto;top:44px;bottom:-32px;width:2px;height:auto}
+
 .stepb{padding-top:8px}.stepb p{margin-bottom:14px}.stepb .get{margin:0;min-height:0}
 .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
 .strip{flex-direction:column;align-items:stretch;padding:24px}
@@ -193,3 +193,18 @@ h3[style*="font-size:24px"],h3[style*="font-size:26px"]{font-size:22px!important
 .hero-fx .cta2+p{margin-top:11px!important}
 .hero-fx .facts{margin-top:29px}
 }
+/* "How we'd work together": vertical timeline at every width; the line fills and steps light up on scroll */
+.steps{position:relative;display:flex;flex-direction:column;gap:40px;max-width:900px;margin:0 auto}
+.steps::before,.steps::after{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;border-radius:2px;pointer-events:none}
+.steps::before{background:#23272E}
+.steps::after{background:linear-gradient(#45D64A,#108A00);transform-origin:top;transform:scaleY(var(--p,1))}
+.steps li{flex-direction:row;gap:24px}
+.stepb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);grid-template-rows:auto 1fr;column-gap:32px;padding-top:9px}
+.stepb h3,.stepb p{grid-column:1}
+.stepb .get{grid-column:2;grid-row:1 / span 2;align-self:start;margin:0;min-height:0}
+.tl-js li .dot{background:#14171B;color:#7A838B;box-shadow:inset 0 0 0 2px #2E333A;transition:background .35s,color .35s,box-shadow .35s}
+.tl-js li.on .dot{background:#108A00;color:#FFFFFF;box-shadow:0 0 0 6px rgba(20,168,0,.18)}
+.tl-js li .stepb{opacity:.5;transition:opacity .45s}
+.tl-js li.on .stepb{opacity:1}
+@media (max-width:860px){.steps{gap:32px}.steps li{gap:18px}.stepb{display:flex;flex-direction:column;padding-top:8px}.stepb .get{margin:0;align-self:stretch}}
+@media (prefers-reduced-motion:reduce){.tl-js li .dot,.tl-js li .stepb{transition:none}}

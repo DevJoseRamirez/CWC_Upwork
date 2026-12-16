@@ -21,3 +21,11 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 })});
 draw();
 })();
+(function(){
+var ol=document.querySelector(".steps");if(!ol)return;
+var lis=[].slice.call(ol.children),raf=0;ol.classList.add("tl-js");
+function up(){raf=0;var r=ol.getBoundingClientRect(),mid=innerHeight*0.6,p=(mid-r.top-22)/Math.max(1,r.height-44);
+ol.style.setProperty("--p",Math.min(1,Math.max(0,p)).toFixed(4));
+lis.forEach(function(li){var d=li.querySelector(".dot").getBoundingClientRect();li.classList.toggle("on",d.top+d.height/2<=mid)})}
+addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(up)},{passive:true});addEventListener("resize",up);up();
+})();
