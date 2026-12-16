@@ -183,3 +183,11 @@ h3[style*="font-size:24px"],h3[style*="font-size:26px"]{font-size:22px!important
 .hero-fx>.wrap{position:relative;z-index:1}
 @keyframes hero-drift{from{transform:translate(-6%,0) scale(1)}to{transform:translate(6%,4%) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.hero-fx::after{animation:none}}
+/* Phone hero: half the gaps between headline, intro, rating and video; spacing below the video unchanged */
+@media (max-width:860px){
+.hero-fx>.wrap:first-child{gap:11px!important}
+.hero-fx .proof+div{margin-top:5px!important}
+.hero-fx .cta2{margin-top:19px!important}
+.hero-fx .cta2+p{margin-top:11px!important}
+.hero-fx .facts{margin-top:29px}
+}
