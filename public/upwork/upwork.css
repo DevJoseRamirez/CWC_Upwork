@@ -125,6 +125,6 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .n{font-size:30px}.stats .n{font-size:26px}
 }
 .proof{display:flex;align-items:center;gap:10px;text-align:left;width:auto !important;max-width:100%;align-self:center}
-.faces{display:flex}.faces i{width:32px;height:32px;border-radius:50%;background:#2A2F36;border:2px solid #0E1013;box-shadow:0 0 0 1px #3A4048}.faces i+i{margin-left:-10px}
+.faces{display:block;width:120px;height:34px;flex:none}
 .proof-txt{display:flex;flex-direction:column;line-height:1.3}.stars{color:#45D64A;font-size:12px;letter-spacing:2px}.proof-txt span:last-child{font-size:13px;color:#9AA3AB;white-space:nowrap}
-@media (max-width:400px){.faces i{width:28px;height:28px}.proof-txt span:last-child{font-size:12px}}
+@media (max-width:400px){.faces{width:92px;height:26px}.proof-txt{min-width:0}.proof-txt span:last-child{font-size:12px;white-space:normal}}
