@@ -1,46 +1,176 @@
 ---
-import Base from "../layouts/Base.astro";
-import Header from "../components/sections/Header.astro";
-import Hero from "../components/sections/Hero.astro";
-import Problem from "../components/sections/Problem.astro";
-import ForYou from "../components/sections/ForYou.astro";
-import Calculator from "../components/sections/Calculator.astro";
-import HowItWorks from "../components/sections/HowItWorks.astro";
-import Comparison from "../components/sections/Comparison.astro";
-import WhatYouGet from "../components/sections/WhatYouGet.astro";
-import Results from "../components/sections/Results.astro";
-import Guarantee from "../components/sections/Guarantee.astro";
-import Timeline from "../components/sections/Timeline.astro";
-import Founder from "../components/sections/Founder.astro";
-import Faq from "../components/sections/Faq.astro";
-import Book from "../components/sections/Book.astro";
-import Footer from "../components/sections/Footer.astro";
-import MobileCta from "../components/sections/MobileCta.astro";
-
-// TODO: replace with the final title/description from content.md when it exists.
-const title =
-  "The 60-Day Email Engine: $100,000 in added email revenue | Convert With Clarity";
-const description =
-  "We’ll add $100,000 in email revenue to your Shopify store in 60 days, or you get every dollar back. One flat fee. No retainer, no contract. Measured in your own Klaviyo.";
+import UpworkLayout from "../layouts/UpworkLayout.astro";
+import { BRAND, REPLY_URL, UPWORK_URL, VIDEO_EMBED_URL, PHOTO } from "../config/upwork";
 ---
-
-<Base title={title} description={description}>
-  <Header />
-  <main id="main">
-    <Hero />
-    <Problem />
-    <ForYou />
-    <Calculator />
-    <HowItWorks />
-    <Comparison />
-    <WhatYouGet />
-    <Results />
-    <Guarantee />
-    <Timeline />
-    <Founder />
-    <Faq />
-    <Book />
-  </main>
-  <Footer />
-  <MobileCta />
-</Base>
+<UpworkLayout title="More revenue from the traffic and customers you already have" description="Shopify landing pages, store redesigns and email marketing for ecommerce brands. Top Rated on Upwork, 100% Job Success.">
+<header style="position:sticky;top:0;z-index:5;background:#0E1013;border-bottom:1px solid #1F2329">
+<div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px">
+<a href="#top" style="font-weight:800;font-size:16px;color:#F5F5F2;text-decoration:none;white-space:nowrap">{BRAND}</a>
+<nav class="nav" aria-label="Main" style="display:flex;gap:28px;font-size:15px;font-weight:500">
+<a href="#results" style="color:#A7AFB6;text-decoration:none">Case studies</a>
+<a href="#work" style="color:#A7AFB6;text-decoration:none">Work</a>
+<a href="#reviews" style="color:#A7AFB6;text-decoration:none">Reviews</a>
+<a href="#faq" style="color:#A7AFB6;text-decoration:none">FAQ</a>
+</nav>
+<a href={REPLY_URL} target="_blank" rel="noopener" class="btn b1 hbtn" style="font-size:14px;padding:11px 20px;white-space:nowrap">Reply to my proposal</a>
+</div>
+</header>
+<section id="top" class="dark hero" style="background:radial-gradient(60% 46% at 50% 16%,#0C3312 0%,#0E1013 72%)">
+<div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px">
+<h1 class="h1" style="max-width:920px">More revenue from the traffic and customers <span style="color:#45D64A">you already have</span></h1>
+<p data-line style="margin:0;max-width:640px;font-size:19px;color:#B9C1C7">I build Shopify pages that turn more visitors into buyers, and email that brings those buyers back.</p>
+<div style="width:100%;max-width:900px;margin-top:10px;border-radius:18px;box-shadow:0 0 90px rgba(20,168,0,0.25)">{VIDEO_EMBED_URL ? <iframe src={VIDEO_EMBED_URL} title="How I grow Shopify stores" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="display:block;width:100%;aspect-ratio:16 / 9;border:0;border-radius:18px"></iframe> : <div class="poster"><img src="/upwork/ollie-toothpaste.webp" alt=""><img src="/upwork/simply-home.webp" alt=""><img src="/upwork/anvanda-pdp.webp" alt=""><img src="/upwork/yoyo-home.webp" alt=""><img src="/upwork/simply-bundle.webp" alt=""></div>}</div>
+<div class="cta2" style="display:flex;gap:14px;align-items:center;justify-content:center;margin-top:8px"><a href={REPLY_URL} target="_blank" rel="noopener" class="btn b1">Reply to my proposal</a><a href="#results" class="btn b2">See the case studies</a></div>
+<p style="margin:0;font-size:17px;color:#F5F5F2">Send your store link. I’ll reply within 24 hours with what I’d fix first.</p>
+<dl class="facts"><div><dt>on Upwork</dt><dd>Top Rated</dd></div><div><dt>Job Success</dt><dd>100%</dd></div><div><dt>jobs on Upwork</dt><dd>77</dd></div><div><dt>average, 33 reviews</dt><dd>4.9</dd></div></dl>
+</div>
+<div class="wrap" style="margin-top:68px"><p style="margin:0 0 28px;text-align:center;font-size:15px;color:#A7AFB6">Brands I’ve worked with</p><div class="logos">
+<img src="/upwork/logo-ollie.png" alt="Ollie" style="display:block;width:auto;max-width:100%;height:30px">
+<img src="/upwork/logo-anvanda.png" alt="Anvanda" style="display:block;width:auto;max-width:100%;height:28px">
+<img src="/upwork/logo-simply-revival.png" alt="Simply Revival" style="display:block;width:auto;max-width:100%;height:28px">
+<img src="/upwork/logo-brio.png" alt="Brio" style="display:block;width:auto;max-width:100%;height:32px">
+<img src="/upwork/logo-yo-fruits.png" alt="Yo Fruits Yo Veggies" style="display:block;width:auto;max-width:100%;height:42px">
+<img src="/upwork/logo-iron-soldiers.png" alt="Iron Soldiers Coffee Company" style="display:block;width:auto;max-width:100%;height:28px">
+</div></div>
+</section>
+<section id="results" class="sec light"><div class="wrap">
+<h2 class="h2" style="margin-bottom:14px">Case studies</h2>
+<p style="margin:0 0 40px;max-width:600px;font-size:18px">What I built, what changed and the numbers behind it.</p>
+<div class="cards">
+<a class="card" href="/estates-liquor/" data-case="estates">
+<div class="cardi"><img loading="lazy" src="/upwork/klaviyo-after.png" alt="" style="display:block;width:100%;height:100%;object-fit:contain;object-position:top"></div>
+<div class="cardb">
+<p style="margin:0;font-size:15px;font-weight:600;color:#14181D">Estates Liquor</p>
+<h3 class="n" style="color:#0E7A00">+132% email revenue</h3>
+<p style="margin:0 0 10px">Full store redesign, then Klaviyo flows, campaigns and SMS.</p>
+<p style="margin:auto 0 0;font-weight:700;color:#14181D">Read the case study →</p>
+</div>
+</a>
+<a class="card" href="/simply-revival/" data-case="simply">
+<div class="cardi"><img loading="lazy" src="/upwork/simply-product.webp" alt="" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div>
+<div class="cardb">
+<p style="margin:0;font-size:15px;font-weight:600;color:#14181D">Simply Revival</p>
+<h3 class="n" style="color:#0E7A00">+31% conversion rate</h3>
+<p style="margin:0 0 10px">Landing page, product pages and a custom checkout.</p>
+<p style="margin:auto 0 0;font-weight:700;color:#14181D">Read the case study →</p>
+</div>
+</a>
+<a class="card" href="/ollie/" data-case="ollie">
+<div class="cardi"><img loading="lazy" src="/upwork/ollie-toothpaste.webp" alt="" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div>
+<div class="cardb">
+<p style="margin:0;font-size:15px;font-weight:600;color:#14181D">Ollie</p>
+<h3 class="n" style="color:#0E7A00">5 product landing pages</h3>
+<p style="margin:0 0 10px">One page for each product, built around the problem it solves.</p>
+<p style="margin:auto 0 0;font-weight:700;color:#14181D">Read the case study →</p>
+</div>
+</a>
+<a class="card" href="/anvanda/" data-case="anvanda">
+<div class="cardi"><img loading="lazy" src="/upwork/anvanda-home.webp" alt="" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div>
+<div class="cardb">
+<p style="margin:0;font-size:15px;font-weight:600;color:#14181D">Anvanda</p>
+<h3 class="n" style="color:#0E7A00">Core page rebuild</h3>
+<p style="margin:0 0 10px">New homepage, product page and landing pages.</p>
+<p style="margin:auto 0 0;font-weight:700;color:#14181D">Read the case study →</p>
+</div>
+</a>
+</div>
+<div class="strip"><p style="margin:0;font-size:21px;font-weight:700;line-height:1.35;letter-spacing:-0.01em">Want this for your store? Send me the link and I’ll tell you where I’d start.</p><a href="#message" data-need="" class="btn b1" style="flex:none">Reply to me</a></div></div></section>
+<section id="who" class="sec dark"><div class="wrap"><div class={PHOTO ? "who" : "who solo"}>{PHOTO && <img src={PHOTO} alt="Jose Ramirez" class="whoimg" style="display:block" />}<div><h2 class="h2" style="margin-bottom:18px">Who you’d work with</h2><p style="margin:0 0 16px;font-size:18px">I’m Jose Ramirez, a Shopify developer in San Antonio, Texas. I’ve taken on 77 jobs on Upwork, for stores selling everything from supplements and toothpaste to coffee, bags and jewelry.</p><p style="margin:0 0 26px;font-size:18px">You talk to me and I do the work. The person who replies to your message is the person who builds your page or sends your emails.</p><ul class="list" style="font-size:18px;color:#F5F5F2"><li>Design, code and copy from one person</li><li>Central Time, with replies within 24 hours</li><li>English and Spanish</li></ul></div></div></div></section>
+<section id="work" class="sec light"><div class="wrap">
+<h2 class="h2" style="margin-bottom:40px">Recent work</h2>
+<div class="work swipe" tabindex="0" role="group" aria-label="Recent work">
+<figure style="margin:0"><div style="aspect-ratio:4 / 5;border-radius:16px;overflow:hidden;background:#E5E1DA"><img loading="lazy" src="/upwork/ollie-toothpaste.webp" alt="Ollie toothpaste landing page" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><figcaption style="margin-top:12px;font-size:15px;line-height:1.4"><b style="display:block;color:#14181D">Ollie</b>Toothpaste landing page</figcaption></figure>
+<figure style="margin:0"><div style="aspect-ratio:4 / 5;border-radius:16px;overflow:hidden;background:#E5E1DA"><img loading="lazy" src="/upwork/anvanda-pdp.webp" alt="Anvanda product page" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><figcaption style="margin-top:12px;font-size:15px;line-height:1.4"><b style="display:block;color:#14181D">Anvanda</b>Product page</figcaption></figure>
+<figure style="margin:0"><div style="aspect-ratio:4 / 5;border-radius:16px;overflow:hidden;background:#E5E1DA"><img loading="lazy" src="/upwork/simply-bundle.webp" alt="Simply Revival bundle offer page" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><figcaption style="margin-top:12px;font-size:15px;line-height:1.4"><b style="display:block;color:#14181D">Simply Revival</b>Bundle offer page</figcaption></figure>
+<figure style="margin:0"><div style="aspect-ratio:4 / 5;border-radius:16px;overflow:hidden;background:#E5E1DA"><img loading="lazy" src="/upwork/yoyo-home.webp" alt="Yo Fruits Yo Veggies homepage" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><figcaption style="margin-top:12px;font-size:15px;line-height:1.4"><b style="display:block;color:#14181D">Yo Fruits Yo Veggies</b>Homepage</figcaption></figure>
+<figure style="margin:0"><div style="aspect-ratio:4 / 5;border-radius:16px;overflow:hidden;background:#E5E1DA"><img loading="lazy" src="/upwork/brio-pdp.webp" alt="Brio product page" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><figcaption style="margin-top:12px;font-size:15px;line-height:1.4"><b style="display:block;color:#14181D">Brio</b>Product page</figcaption></figure>
+<figure style="margin:0"><div style="aspect-ratio:4 / 5;border-radius:16px;overflow:hidden;background:#E5E1DA"><img loading="lazy" src="/upwork/ollie-whitening.webp" alt="Ollie whitening strips landing page" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><figcaption style="margin-top:12px;font-size:15px;line-height:1.4"><b style="display:block;color:#14181D">Ollie</b>Whitening strips landing page</figcaption></figure>
+<figure style="margin:0"><div style="aspect-ratio:4 / 5;border-radius:16px;overflow:hidden;background:#E5E1DA"><img loading="lazy" src="/upwork/simply-7signs.webp" alt="Simply Revival advertorial" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><figcaption style="margin-top:12px;font-size:15px;line-height:1.4"><b style="display:block;color:#14181D">Simply Revival</b>Advertorial</figcaption></figure>
+<figure style="margin:0"><div style="aspect-ratio:4 / 5;border-radius:16px;overflow:hidden;background:#E5E1DA"><img loading="lazy" src="/upwork/enrichd-pdp.webp" alt="Enrichd product page" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><figcaption style="margin-top:12px;font-size:15px;line-height:1.4"><b style="display:block;color:#14181D">Enrichd</b>Product page</figcaption></figure>
+</div>
+<h3 class="also" style="font-size:24px;line-height:1.3;color:#14181D">Also done for clients</h3>
+<ul style="display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none">
+<li style="padding:9px 16px;border-radius:999px;background:#FFFFFF;color:#14181D;font-size:15px;line-height:1.4">New store builds</li>
+<li style="padding:9px 16px;border-radius:999px;background:#FFFFFF;color:#14181D;font-size:15px;line-height:1.4">Migrations to Shopify</li>
+<li style="padding:9px 16px;border-radius:999px;background:#FFFFFF;color:#14181D;font-size:15px;line-height:1.4">Figma to Shopify</li>
+<li style="padding:9px 16px;border-radius:999px;background:#FFFFFF;color:#14181D;font-size:15px;line-height:1.4">Subscriptions</li>
+<li style="padding:9px 16px;border-radius:999px;background:#FFFFFF;color:#14181D;font-size:15px;line-height:1.4">Checkout extensions</li>
+<li style="padding:9px 16px;border-radius:999px;background:#FFFFFF;color:#14181D;font-size:15px;line-height:1.4">App integrations</li>
+<li style="padding:9px 16px;border-radius:999px;background:#FFFFFF;color:#14181D;font-size:15px;line-height:1.4">Theme edits and fixes</li>
+<li style="padding:9px 16px;border-radius:999px;background:#FFFFFF;color:#14181D;font-size:15px;line-height:1.4">Ad images</li>
+</ul>
+<div class="strip"><p style="margin:0;font-size:21px;font-weight:700;line-height:1.35;letter-spacing:-0.01em">See something close to what you need? Mention it in your reply.</p><a href="#message" data-need="page" class="btn b1" style="flex:none">Reply to me</a></div>
+</div></section>
+<section id="reviews" class="sec dark"><div class="wrap">
+<h2 class="h2" style="margin-bottom:14px">What clients say on Upwork</h2>
+<p style="margin:0 0 40px;font-size:18px">77 jobs, 100% Job Success, 4.9 average across 33 reviews.</p>
+<div class="g3 swipe" tabindex="0" role="group" aria-label="Client reviews">
+<div class="panel" style="display:flex;flex-direction:column;gap:18px"><p style="margin:0;font-size:17px;color:#F5F5F2">“Jose did a great job and was easy to communicate with. He made my idea come to life.”</p><p style="margin:auto 0 0;font-size:14px;color:#A7AFB6">Store build with subscription app, 2026</p></div>
+<div class="panel" style="display:flex;flex-direction:column;gap:18px"><p style="margin:0;font-size:17px;color:#F5F5F2">“Jose is by far the best freelancer we’ve worked with (and I’ve worked with several) for our Shopify store issues.”</p><p style="margin:auto 0 0;font-size:14px;color:#A7AFB6">Shopify website fixes, 2022</p></div>
+<div class="panel" style="display:flex;flex-direction:column;gap:18px"><p style="margin:0;font-size:17px;color:#F5F5F2">“One of the most exceptional contractors we have worked with! His work ethic is unmatched!”</p><p style="margin:auto 0 0;font-size:14px;color:#A7AFB6">Shopify manager, 2023</p></div>
+<div class="panel" style="display:flex;flex-direction:column;gap:18px"><p style="margin:0;font-size:17px;color:#F5F5F2">“Our project was very complex and detailed. Jose went above and beyond.”</p><p style="margin:auto 0 0;font-size:14px;color:#A7AFB6">Brighter Life Labs, 2023</p></div>
+<div class="panel" style="display:flex;flex-direction:column;gap:18px"><p style="margin:0;font-size:17px;color:#F5F5F2">“He knew how important it was to get everything bug-free prior to going LIVE and that’s exactly what he delivered.”</p><p style="margin:auto 0 0;font-size:14px;color:#A7AFB6">Homepage build from Figma, 2022</p></div>
+<div class="panel" style="display:flex;flex-direction:column;gap:18px"><p style="margin:0;font-size:17px;color:#F5F5F2">“Fantastic communication skills, super helpful, and extremely respectful of time.”</p><p style="margin:auto 0 0;font-size:14px;color:#A7AFB6">Fine jewelry store, 2022</p></div>
+</div></div></section>
+<section id="services" class="sec light"><div class="wrap">
+<h2 class="h2" style="margin-bottom:40px">Two ways I grow your store</h2>
+<div class="g2">
+<div class="panel" style="background:#FFFFFF;border-color:#FFFFFF"><h3 style="margin:0 0 10px;font-size:26px;line-height:1.2;color:#14181D">Pages that convert</h3><p style="margin:0 0 22px">Landing pages, product pages and store redesigns, planned around how your customers buy.</p><ul class="list"><li>Landing pages and advertorials matched to your ads</li><li>Product pages: layout, offer, bundles and reviews</li><li>Homepage and full store redesigns</li><li>Cart and checkout offers that raise order value</li></ul><a href="#message" data-need="page" class="btn b3" style="margin-top:28px">Ask me about pages</a></div>
+<div class="panel" style="background:#FFFFFF;border-color:#FFFFFF"><h3 style="margin:0 0 10px;font-size:26px;line-height:1.2;color:#14181D">Email that brings buyers back</h3><p style="margin:0 0 22px">Klaviyo flows, campaigns and SMS based on what each customer bought and when.</p><ul class="list"><li>Welcome, cart, checkout, post-purchase and win-back flows</li><li>Campaign calendar, copy, design and sending</li><li>Signup popup and SMS list growth</li><li>Weekly report on what each send earned</li></ul><a href="#message" data-need="email" class="btn b3" style="margin-top:28px">Ask me about email</a></div>
+</div>
+<p style="margin:28px 0 0;font-size:18px;color:#14181D">Need just one page or one fix? Start there.</p>
+</div></section>
+<section id="steps" class="sec dark"><div class="wrap">
+<div class="stephead"><div><h2 class="h2" style="margin-bottom:14px">How we’d work together</h2><p style="margin:0;max-width:560px;font-size:18px">Here’s what happens after you reply, and what you get at each step.</p></div><a href={REPLY_URL} target="_blank" rel="noopener" class="btn b1">Reply to my proposal</a></div>
+<ol class="steps">
+<li><span class="dot">1</span><div class="stepb"><h3>You reply</h3><p>Send your store link and what you want to improve.</p><p class="get"><b>You get</b>What I’d fix first, within 24 hours.</p></div></li>
+<li><span class="dot">2</span><div class="stepb"><h3>We talk on Upwork</h3><p>A short discovery call about your store, your goal and your deadline.</p><p class="get"><b>You get</b>A scope, a price and a timeline.</p></div></li>
+<li><span class="dot">3</span><div class="stepb"><h3>We start the contract</h3><p>You approve the milestones on Upwork and give me access.</p><p class="get"><b>You get</b>A clear plan with dates.</p></div></li>
+<li><span class="dot">4</span><div class="stepb"><h3>I build it</h3><p>I send updates as I go, and nothing goes live until you approve it.</p><p class="get"><b>You get</b>A preview to review before launch.</p></div></li>
+<li><span class="dot">5</span><div class="stepb"><h3>We launch</h3><p>I check it on phone and desktop once it’s live.</p><p class="get"><b>You get</b>The finished work, and what I’d improve next.</p></div></li>
+</ol>
+</div></section>
+<section class="sec dark" style="padding-top:0"><div class="wrap" style="max-width:920px"><div class="panel guar">
+<h2 class="h2" style="margin-bottom:16px">30-day satisfaction guarantee</h2>
+<p style="margin:0 auto 14px;max-width:620px;font-size:18px;color:#F5F5F2">If you’re not satisfied with the work within 30 days, I’ll refund your money.</p>
+<p style="margin:0 auto;max-width:640px;font-size:15px">I need the access and assets to do the work, the agreed changes live, and real traffic for the full 30 days. Covers page and store projects. Email projects have their own guarantee, agreed before we start.</p>
+</div></div></section>
+<section id="faq" class="sec light"><div class="wrap split"><h2 class="h2">Questions before you reply</h2><div style="display:flex;flex-direction:column;gap:12px">
+<details style="background:#FFFFFF;border-radius:16px;padding:4px 24px" open><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;font-weight:700;font-size:18px;color:#14181D;line-height:1.35">How do I reply to your proposal?<span class="pm" aria-hidden="true"></span></summary><p style="margin:0 0 20px">Open your job post on Upwork, find my proposal and click Message. Send your store link and the one thing you want to improve.</p></details>
+<details style="background:#FFFFFF;border-radius:16px;padding:4px 24px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;font-weight:700;font-size:18px;color:#14181D;line-height:1.35">Are you the one doing the work?<span class="pm" aria-hidden="true"></span></summary><p style="margin:0 0 20px">Yes. You talk to me and I build it.</p></details>
+<details style="background:#FFFFFF;border-radius:16px;padding:4px 24px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;font-weight:700;font-size:18px;color:#14181D;line-height:1.35">How long does a project take?<span class="pm" aria-hidden="true"></span></summary><p style="margin:0 0 20px">A single page usually takes 1 to 2 weeks. Larger projects run 4 to 8 weeks. You get a timeline before we start.</p></details>
+<details style="background:#FFFFFF;border-radius:16px;padding:4px 24px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;font-weight:700;font-size:18px;color:#14181D;line-height:1.35">How does pricing work?<span class="pm" aria-hidden="true"></span></summary><p style="margin:0 0 20px">Most projects are a fixed fee for a defined scope. Tell me what you need and I’ll quote it on Upwork.</p></details>
+<details style="background:#FFFFFF;border-radius:16px;padding:4px 24px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;font-weight:700;font-size:18px;color:#14181D;line-height:1.35">Can I start small?<span class="pm" aria-hidden="true"></span></summary><p style="margin:0 0 20px">Yes. You can start with one page or one fix.</p></details>
+<details style="background:#FFFFFF;border-radius:16px;padding:4px 24px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;font-weight:700;font-size:18px;color:#14181D;line-height:1.35">Do you handle both the store and the email?<span class="pm" aria-hidden="true"></span></summary><p style="margin:0 0 20px">Yes. Hire me for either one, or start with one and add the other.</p></details>
+<details style="background:#FFFFFF;border-radius:16px;padding:4px 24px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;font-weight:700;font-size:18px;color:#14181D;line-height:1.35">What access do you need?<span class="pm" aria-hidden="true"></span></summary><p style="margin:0 0 20px">Shopify collaborator access for the agreed scope, plus Klaviyo access for email work. I never need your payment details or owner login.</p></details>
+<details style="background:#FFFFFF;border-radius:16px;padding:4px 24px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;font-weight:700;font-size:18px;color:#14181D;line-height:1.35">Do you work with brands outside the US?<span class="pm" aria-hidden="true"></span></summary><p style="margin:0 0 20px">Yes. Upwork handles payments across borders.</p></details>
+</div></div></section>
+<section id="message" class="sec dark" data-default="fix" data-src="" style="background:radial-gradient(60% 90% at 50% 100%,#0B2E10 0%,#0E1013 72%)">
+<div class="wrap msgg">
+<div class="m1">
+<h2 class="h2" style="margin-bottom:18px">Ready to talk about your store?</h2>
+<p style="margin:0;font-size:18px">Send me your store link in a reply to my proposal. You’ll hear back within 24 hours.</p>
+</div>
+<div class="m2">
+<h3 style="margin:0 0 14px;font-size:18px;color:#F5F5F2">How to reply</h3>
+<ol class="nums"><li>Copy your message here.</li><li>Open your job post on Upwork and find my proposal.</li><li>Click Message and paste it in.</li></ol>
+<p style="margin:28px 0 0">No proposal from me yet? <a href={UPWORK_URL} target="_blank" rel="noopener" data-copy="profile">Message me from my profile</a> or invite me to your job post.</p>
+</div>
+<div class="panel m3">
+<p id="want" style="margin:0 0 12px;font-size:16px;font-weight:700;color:#F5F5F2;display:block">What do you want from me first?</p>
+<div class="chips" role="group" aria-labelledby="want" style="margin-bottom:26px">
+<button type="button" class="chip" data-chip="fix" aria-pressed="true">What you’d fix first</button>
+<button type="button" class="chip" data-chip="call" aria-pressed="false">A discovery call</button>
+<button type="button" class="chip" data-chip="price" aria-pressed="false">A price and timeline</button>
+</div>
+<label for="store" style="margin:0 0 12px;font-size:16px;font-weight:700;color:#F5F5F2;display:block">Your store link</label>
+<input id="store" class="field" type="text" inputmode="url" autocomplete="off" placeholder="yourstore.com" data-url style="margin-bottom:26px">
+<p style="margin:0 0 12px;font-size:16px;font-weight:700;color:#F5F5F2;display:block">Your message</p>
+<p data-msg style="margin:0 0 24px;padding:18px 20px;border-radius:14px;background:#1F242A;color:#F5F5F2;overflow-wrap:anywhere">Hi Jose, I read your proposal. My store: (your store link). What would you fix first?</p>
+<a href={REPLY_URL} target="_blank" rel="noopener" data-copy="proposal" class="btn b1" style="display:block">Copy message and open Upwork</a>
+<p data-status aria-live="polite" style="margin:14px 0 0;font-size:15px;text-align:center">This copies your message and opens your job posts on Upwork.</p>
+</div>
+</div>
+</section>
+<footer class="dark" style="border-top:1px solid #1F2329;padding:28px 0"><div class="wrap" style="font-size:14px;color:#A7AFB6">© 2026 {BRAND}</div></footer>
+</UpworkLayout>

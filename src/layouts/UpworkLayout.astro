@@ -1,0 +1,22 @@
+---
+import { BRAND } from "../config/upwork";
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{`${title} | ${BRAND}`}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="/upwork/upwork.css" />
+</head>
+<body>
+<div class="page" style="font-family:Inter,'Inter Variable',Arial,sans-serif;color:#B9C1C7;background:#0E1013;font-size:17px;line-height:1.6">
+<slot />
+</div>
+<script is:inline src="/upwork/upwork.js" defer></script>
+</body>
+</html>

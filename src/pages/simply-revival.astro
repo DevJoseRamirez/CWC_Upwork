@@ -1,0 +1,69 @@
+---
+import UpworkLayout from "../layouts/UpworkLayout.astro";
+import { BRAND, REPLY_URL, UPWORK_URL, IMAGES } from "../config/upwork";
+---
+<UpworkLayout title="Simply Revival: conversion rate up 31%" description="How new landing and product pages and a custom checkout lifted Simply Revival’s conversion rate 31%.">
+<header style="position:sticky;top:0;z-index:5;background:#0E1013;border-bottom:1px solid #1F2329">
+<div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px">
+<a href="/" style="font-weight:800;font-size:16px;color:#F5F5F2;text-decoration:none;white-space:nowrap">{BRAND}</a>
+<nav class="nav" aria-label="Main" style="display:flex;gap:28px;font-size:15px;font-weight:500">
+<a href="/#results" style="color:#A7AFB6;text-decoration:none">Case studies</a>
+<a href="/#work" style="color:#A7AFB6;text-decoration:none">Work</a>
+<a href="/#reviews" style="color:#A7AFB6;text-decoration:none">Reviews</a>
+<a href="/#faq" style="color:#A7AFB6;text-decoration:none">FAQ</a>
+</nav>
+<a href={REPLY_URL} target="_blank" rel="noopener" class="btn b1 hbtn" style="font-size:14px;padding:11px 20px;white-space:nowrap">Reply to my proposal</a>
+</div>
+</header>
+<section id="top" class="dark chero" style="background:radial-gradient(60% 60% at 30% 0%,#0C3312 0%,#0E1013 72%)"><div class="wrap">
+<a href="/#results" style="display:inline-block;padding:10px 0;margin-bottom:26px;color:#B9C1C7;text-decoration:none;font-size:15px">← All case studies</a>
+<p style="margin:0 0 14px;font-size:17px;font-weight:600;color:#45D64A">Simply Revival</p>
+<h1 class="h1" style="max-width:900px;margin-bottom:20px">Conversion rate up 31%</h1>
+<p style="margin:0 0 30px;max-width:660px;font-size:19px;color:#B9C1C7">A health and wellness brand on Shopify Plus. I worked on the pages their buyers move through, then the checkout.</p>
+<a href={REPLY_URL} target="_blank" rel="noopener" class="btn b1">Reply to my proposal</a>
+<div class="stats" style="margin-top:44px;grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="panel" style="padding:22px"><p class="n" style="color:#F5F5F2">1.64→2.15%</p><p style="margin:8px 0 0;font-size:15px;line-height:1.4;color:#B9C1C7">Store conversion rate</p></div>
+<div class="panel" style="padding:22px"><p class="n" style="color:#F5F5F2">+31%</p><p style="margin:8px 0 0;font-size:15px;line-height:1.4;color:#B9C1C7">More orders from the same number of visits</p></div>
+</div></div></section>
+<section class="sec light"><div class="wrap split"><h2 class="h2">Where they started</h2><div style="font-size:18px"><p style="margin:0 0 16px">The brand had just moved to Shopify Plus, and checkout was still the default, with nothing to build trust at the last step.</p><p style="margin:0">The store converted 1.64% of its visits.</p></div></div></section>
+<section class="sec dark"><div class="wrap">
+<div class="split" style="margin-bottom:44px"><h2 class="h2">What I did</h2><ul class="list" style="font-size:18px"><li>Custom landing page</li><li>New product page sections</li><li>Theme updates across the store</li><li>Custom checkout with trust and guarantee blocks</li></ul></div>
+<img loading="lazy" src="/upwork/simply-product.webp" alt="Simply Revival DHT Blocker product page" style="display:block;width:100%;max-width:860px;height:auto;border-radius:18px;margin:0 auto 44px">
+<div class="g3 swipe" tabindex="0" role="group" aria-label="Simply Revival pages">
+<figure style="margin:0"><div style="aspect-ratio:4 / 5;border-radius:16px;overflow:hidden"><img loading="lazy" src="/upwork/simply-home.webp" alt="Simply Revival homepage" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><figcaption style="margin-top:12px;font-size:15px">Homepage</figcaption></figure>
+<figure style="margin:0"><div style="aspect-ratio:4 / 5;border-radius:16px;overflow:hidden"><img loading="lazy" src="/upwork/simply-bundle.webp" alt="Simply Revival bundle offer page" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><figcaption style="margin-top:12px;font-size:15px">Bundle offer page</figcaption></figure>
+<figure style="margin:0"><div style="aspect-ratio:4 / 5;border-radius:16px;overflow:hidden"><img loading="lazy" src="/upwork/simply-serum.webp" alt="Simply Revival serum product page" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><figcaption style="margin-top:12px;font-size:15px">Serum product page</figcaption></figure>
+</div>
+{IMAGES.simplyCheckoutBefore && IMAGES.simplyCheckoutAfter && <div class="g2" style="margin-top:24px"><img src={IMAGES.simplyCheckoutBefore} alt="Simply Revival checkout before" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;object-position:top;border-radius:16px" /><img src={IMAGES.simplyCheckoutAfter} alt="Simply Revival checkout after" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;object-position:top;border-radius:16px" /></div>}
+</div></section>
+<section class="sec light"><div class="wrap split"><h2 class="h2">The result</h2><div style="font-size:18px"><p style="margin:0 0 24px">Store-wide conversion rate went from 1.64% to 2.15%.</p><div style="margin-bottom:18px"><p style="display:flex;justify-content:space-between;margin:0 0 8px;font-size:17px;font-weight:700;color:#14181D"><span>Before</span><span>1.64%</span></p><div style="height:28px;border-radius:8px;background:#E5E1DA"><div style="width:76.3%;height:28px;border-radius:8px;background:#A49D91"></div></div></div><div style="margin-bottom:18px"><p style="display:flex;justify-content:space-between;margin:0 0 8px;font-size:17px;font-weight:700;color:#14181D"><span>After</span><span>2.15%</span></p><div style="height:28px;border-radius:8px;background:#E5E1DA"><div style="width:100.0%;height:28px;border-radius:8px;background:#108A00"></div></div></div></div></div></section>
+<section class="light nextc"><div class="wrap"><a href="/ollie/" style="display:flex;justify-content:space-between;align-items:center;gap:24px;text-decoration:none;color:#14181D"><span><span style="display:block;font-size:15px;color:#4A5568;margin-bottom:4px">Next case study</span><b style="font-size:26px;line-height:1.25">Ollie: 5 product landing pages</b></span><span aria-hidden="true" style="font-size:32px">→</span></a></div></section>
+<section id="message" class="sec dark" data-default="fix" data-src="Simply Revival" style="background:radial-gradient(60% 90% at 50% 100%,#0B2E10 0%,#0E1013 72%)">
+<div class="wrap msgg">
+<div class="m1">
+<h2 class="h2" style="margin-bottom:18px">Want this for your store?</h2>
+<p style="margin:0;font-size:18px">Send me your store link in a reply to my proposal. You’ll hear back within 24 hours.</p>
+</div>
+<div class="m2">
+<h3 style="margin:0 0 14px;font-size:18px;color:#F5F5F2">How to reply</h3>
+<ol class="nums"><li>Copy your message here.</li><li>Open your job post on Upwork and find my proposal.</li><li>Click Message and paste it in.</li></ol>
+<p style="margin:28px 0 0">No proposal from me yet? <a href={UPWORK_URL} target="_blank" rel="noopener" data-copy="profile">Message me from my profile</a> or invite me to your job post.</p>
+</div>
+<div class="panel m3">
+<p id="want" style="margin:0 0 12px;font-size:16px;font-weight:700;color:#F5F5F2;display:block">What do you want from me first?</p>
+<div class="chips" role="group" aria-labelledby="want" style="margin-bottom:26px">
+<button type="button" class="chip" data-chip="fix" aria-pressed="true">What you’d fix first</button>
+<button type="button" class="chip" data-chip="call" aria-pressed="false">A discovery call</button>
+<button type="button" class="chip" data-chip="price" aria-pressed="false">A price and timeline</button>
+</div>
+<label for="store" style="margin:0 0 12px;font-size:16px;font-weight:700;color:#F5F5F2;display:block">Your store link</label>
+<input id="store" class="field" type="text" inputmode="url" autocomplete="off" placeholder="yourstore.com" data-url style="margin-bottom:26px">
+<p style="margin:0 0 12px;font-size:16px;font-weight:700;color:#F5F5F2;display:block">Your message</p>
+<p data-msg style="margin:0 0 24px;padding:18px 20px;border-radius:14px;background:#1F242A;color:#F5F5F2;overflow-wrap:anywhere">Hi Jose, I read your proposal and your Simply Revival case study. My store: (your store link). What would you fix first?</p>
+<a href={REPLY_URL} target="_blank" rel="noopener" data-copy="proposal" class="btn b1" style="display:block">Copy message and open Upwork</a>
+<p data-status aria-live="polite" style="margin:14px 0 0;font-size:15px;text-align:center">This copies your message and opens your job posts on Upwork.</p>
+</div>
+</div>
+</section>
+<footer class="dark" style="border-top:1px solid #1F2329;padding:28px 0"><div class="wrap" style="font-size:14px;color:#A7AFB6">© 2026 {BRAND}</div></footer>
+</UpworkLayout>
