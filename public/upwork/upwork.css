@@ -212,3 +212,5 @@ h3[style*="font-size:24px"],h3[style*="font-size:26px"]{font-size:22px!important
 .card{border:1px solid #D3CEC4}
 .cardb{border-top:1px solid #D3CEC4}
 .card:hover{border-color:#C2BCB1}.card:hover .cardb{border-top-color:#C2BCB1}
+/* Closing message section: same grid texture, anchored to the bottom glow */
+.cta-fx::before{top:auto;bottom:0;translate:-50% 30%}
