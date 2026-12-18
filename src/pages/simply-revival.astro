@@ -1,7 +1,8 @@
 ---
 import UpworkLayout from "../layouts/UpworkLayout.astro";
 import Header from "../components/Header.astro";
-import { BRAND, REPLY_URL, UPWORK_URL, IMAGES } from "../config/upwork";
+import MessageSection from "../components/MessageSection.astro";
+import { BRAND, REPLY_URL, IMAGES } from "../config/upwork";
 ---
 <UpworkLayout title="Shopify Plus Case Study: +36% Monthly Sales" description="How a Shopify Plus store rebuild, a new product page and offer, and a custom checkout helped Simply Revival’s sales grow 36% in one month." image="simply-revival" client="Simply Revival">
 <Header />
@@ -44,32 +45,6 @@ import { BRAND, REPLY_URL, UPWORK_URL, IMAGES } from "../config/upwork";
 </div>}
 </div></section>
 <section class="light nextc"><div class="wrap"><a href="/ollie/" style="display:flex;justify-content:space-between;align-items:center;gap:24px;text-decoration:none;color:#14181D"><span><span style="display:block;font-size:15px;color:#4A5568;margin-bottom:4px">Next case study</span><b style="font-size:26px;line-height:1.25">Ollie: 5 product landing pages</b></span><span aria-hidden="true" style="font-size:32px">→</span></a></div></section>
-<section id="message" class="sec dark grid-fx cta-fx" data-default="fix" data-src="Simply Revival" style="background:radial-gradient(60% 90% at 50% 100%,#0B2E10 0%,#0E1013 72%)">
-<div class="wrap msgg">
-<div class="m1">
-<h2 class="h2" style="margin-bottom:18px">Want this for your store?</h2>
-<p style="margin:0;font-size:18px">Send me your store link in a reply to my proposal. You’ll hear back within 24 hours.</p>
-</div>
-<div class="m2">
-<h3 style="margin:0 0 14px;font-size:18px;color:#F5F5F2">How to reply</h3>
-<ol class="nums"><li>Copy your message here.</li><li>Open your job post on Upwork and find my proposal.</li><li>Click Message and paste it in.</li></ol>
-<p style="margin:28px 0 0">No proposal from me yet? <a href={UPWORK_URL} target="_blank" rel="noopener" data-copy="profile">Message me from my profile</a> or invite me to your job post.</p>
-</div>
-<div class="panel m3">
-<p id="want" style="margin:0 0 12px;font-size:16px;font-weight:700;color:#F5F5F2;display:block">What do you want from me first?</p>
-<div class="chips" role="group" aria-labelledby="want" style="margin-bottom:26px">
-<button type="button" class="chip" data-chip="fix" aria-pressed="true">What you’d fix first</button>
-<button type="button" class="chip" data-chip="call" aria-pressed="false">A discovery call</button>
-<button type="button" class="chip" data-chip="price" aria-pressed="false">A price and timeline</button>
-</div>
-<label for="store" style="margin:0 0 12px;font-size:16px;font-weight:700;color:#F5F5F2;display:block">Your store link</label>
-<input id="store" class="field" type="text" inputmode="url" autocomplete="off" placeholder="yourstore.com" data-url style="margin-bottom:26px">
-<p style="margin:0 0 12px;font-size:16px;font-weight:700;color:#F5F5F2;display:block">Your message</p>
-<p data-msg style="margin:0 0 24px;padding:18px 20px;border-radius:14px;background:#1F242A;color:#F5F5F2;overflow-wrap:anywhere">Hi Jose, I read your proposal and your Simply Revival case study. My store: (your store link). What would you fix first?</p>
-<a href={REPLY_URL} target="_blank" rel="noopener" data-copy="proposal" class="btn b1" style="display:block">Copy message and open Upwork</a>
-<p data-status aria-live="polite" style="margin:14px 0 0;font-size:15px;text-align:center">This copies your message and opens your job posts on Upwork.</p>
-</div>
-</div>
-</section>
+<MessageSection heading="Want this for your store?" client="Simply Revival" />
 <footer class="dark" style="border-top:1px solid #1F2329;padding:28px 0"><div class="wrap" style="font-size:14px;color:#A7AFB6">© 2026 {BRAND}</div></footer>
 </UpworkLayout>

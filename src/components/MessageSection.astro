@@ -1,0 +1,95 @@
+---
+import { REPLY_URL, UPWORK_URL } from "../config/upwork";
+
+interface Props {
+  heading: string;
+  /** Client name on case study pages, so the message can mention it. */
+  client?: string;
+}
+
+const { heading, client = "" } = Astro.props;
+const opening = `I read your proposal${client ? ` and your ${client} case study` : ""}`;
+
+// The message text is also built in public/upwork/upwork.js as people type. Keep the two in step.
+const message = `Hi Jose, ${opening}. My store: (your store link). The project: (quick description). I’m free for a quick call: (two times).`;
+
+const fields = [
+  {
+    id: "store",
+    label: "Your store link",
+    placeholder: "yourstore.com",
+    inputmode: "url",
+  },
+  {
+    id: "project",
+    label: "The project, in a sentence",
+    placeholder: "New product page and offer",
+  },
+  {
+    id: "times",
+    label: "Two times you’re free for a quick call",
+    placeholder: "Thu 2pm or Fri 10am ET",
+  },
+] as const;
+---
+
+<section id="message" class="sec dark grid-fx cta-fx" data-src={client}>
+  <div class="wrap msgg">
+    <div class="m1">
+      <h2 class="h2">{heading}</h2>
+      <p class="msg-intro">
+        Reply to my proposal with your store link, a quick project description
+        and two times you’re free. You’ll hear back within 24 hours.
+      </p>
+    </div>
+    <div class="m2">
+      <h3>How to reply</h3>
+      <ol class="nums">
+        <li>Copy your message here.</li>
+        <li>Open your job post on Upwork and find my proposal.</li>
+        <li>Click Message and paste it in.</li>
+      </ol>
+      <p class="msg-alt">
+        No proposal from me yet?{" "}
+        <a href={UPWORK_URL} target="_blank" rel="noopener" data-copy="profile">
+          Message me from my profile
+        </a>{" "}
+        or invite me to your job post.
+      </p>
+    </div>
+    <div class="panel m3">
+      {fields.map(({ id, label, placeholder, ...rest }) => (
+        <div class="msg-field">
+          <label class="msg-label" for={id}>
+            {label}
+          </label>
+          <input
+            id={id}
+            class="field"
+            type="text"
+            autocomplete="off"
+            placeholder={placeholder}
+            data-field={id}
+            {...rest}
+          />
+        </div>
+      ))}
+      <p class="msg-label">Your message</p>
+      <p class="msg-out" data-msg>
+        {message}
+      </p>
+      <a
+        href={REPLY_URL}
+        target="_blank"
+        rel="noopener"
+        data-copy="proposal"
+        class="btn b1"
+      >
+        Copy message and open Upwork
+      </a>
+      <p class="msg-status" data-status aria-live="polite">
+        This copies your message and opens your job posts on Upwork.
+      </p>
+    </div>
+  </div>
+</section>

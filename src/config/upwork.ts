@@ -1,6 +1,5 @@
-// Name shown in the header, footer and page titles.
-// For joseramirez.dev, set PUBLIC_BRAND to "Jose Ramirez" in that Vercel project.
-export const BRAND: string = import.meta.env.PUBLIC_BRAND ?? "Convert With Clarity";
+// Name shown in the header and footer. PUBLIC_BRAND overrides it if set in Vercel.
+export const BRAND: string = import.meta.env.PUBLIC_BRAND ?? "Jose Ramirez Dev";
 
 // "Reply to my proposal" buttons open the client's own job posts and proposals.
 export const REPLY_URL = "https://www.upwork.com/nx/wm/all-jobs/?statuses=open,drafts";
