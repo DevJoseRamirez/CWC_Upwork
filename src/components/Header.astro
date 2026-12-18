@@ -1,0 +1,57 @@
+---
+import { BRAND, REPLY_URL } from "../config/upwork";
+
+// On the homepage the links scroll; on other pages they go back to the homepage first.
+const isHome = Astro.url.pathname === "/";
+const base = isHome ? "" : "/";
+const links = [
+  ["#results", "Case studies"],
+  ["#work", "Work"],
+  ["#reviews", "Reviews"],
+  ["#faq", "FAQ"],
+];
+
+// The last word of the name is green.
+const words = BRAND.split(" ");
+const last = words.pop();
+---
+
+<header class="hdr">
+  <div class="wrap">
+    <a href={isHome ? "#top" : "/"} class="brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+        <path d="M6 6h20v5H11.5v10H26v5H6z" fill="#F5F5F2"></path>
+        <rect x="15" y="13.5" width="11" height="5" fill="#45D64A"></rect>
+      </svg>
+      <span>
+        {words.join(" ")} <span class="brand-hl">{last}</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {links.map(([href, label]) => (
+        <a href={base + href}>{label}</a>
+      ))}
+    </nav>
+    <a href={REPLY_URL} target="_blank" rel="noopener" class="hcta">
+      Message me
+    </a>
+    <details class="mnav">
+      <summary aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </summary>
+      <div
+        class="mpanel"
+        onclick="if(event.target.closest('a'))this.parentNode.open=false"
+      >
+        {links.map(([href, label]) => (
+          <a href={base + href}>{label}</a>
+        ))}
+        <a href={REPLY_URL} target="_blank" rel="noopener" class="btn b1">
+          Message me
+        </a>
+      </div>
+    </details>
+  </div>
+</header>

@@ -13,6 +13,17 @@ export const UPWORK_URL = "https://www.upwork.com/freelancers/joseshopify";
 export const VIDEO_EMBED_URL: string =
   "https://fast.wistia.net/embed/iframe/zzefwhxiu8?playerColor=14a800";
 
+// What Google is told about the video. Update it if you change the video or its thumbnail.
+export const VIDEO = {
+  name: "How I grow Shopify stores",
+  description:
+    "Jose Ramirez walks through Shopify and Klaviyo case studies and how working together goes.",
+  thumbnailUrl:
+    "https://embed-ssl.wistia.com/deliveries/4a2d37e55390dffb0414ed426b4f6e59.jpg?image_crop_resized=960x524",
+  uploadDate: "2026-12-18T19:07:44Z",
+  duration: "PT4M1S",
+};
+
 // Your photo for "Who you'd work with". Put the file in public/upwork and add its path, like "/upwork/jose.jpg".
 export const PHOTO: string = "";
 
