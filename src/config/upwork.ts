@@ -8,9 +8,10 @@ export const REPLY_URL = "https://www.upwork.com/nx/wm/all-jobs/?statuses=open,d
 // For visitors who don't have a proposal from you yet.
 export const UPWORK_URL = "https://www.upwork.com/freelancers/joseshopify";
 
-// Paste the video's embed link here (Loom, YouTube or Vimeo).
+// Paste the video's embed link here (Wistia, Loom, YouTube or Vimeo).
 // While it is empty, the landing page shows your work in that spot.
-export const VIDEO_EMBED_URL: string = "";
+export const VIDEO_EMBED_URL: string =
+  "https://fast.wistia.net/embed/iframe/zzefwhxiu8?playerColor=14a800";
 
 // Your photo for "Who you'd work with". Put the file in public/upwork and add its path, like "/upwork/jose.jpg".
 export const PHOTO: string = "";
